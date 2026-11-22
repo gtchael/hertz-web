@@ -65,7 +65,7 @@
       <article class="mcard">
         <div class="mhead">
           ${it.shot ? `<img class="bgshot" src="${esc(it.shot)}" alt="${esc(it.name)}"><img class="ic-mini" src="${esc(it.icon)}" alt="">` : `<img class="bigicon" src="${esc(it.icon)}" alt="${esc(it.name)}">`}
-          <span class="badge-src ${it.source === 'official' ? 'off' : 'com'}">${it.source === 'official' ? 'Official HZ' : (it.source === 'community' ? 'Community' : 'VST3 Port')}</span>
+          <span class="badge-src ${it.source === 'official' ? 'off' : 'com'}">${it.source === 'official' ? 'Official HZ' : (it.source === 'community' ? 'Community' : '3rd-Party Test')}</span>
         </div>
         <div class="mbody">
           <div class="mtop">

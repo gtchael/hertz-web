@@ -65,11 +65,14 @@
     }
     grid.innerHTML = list.map((it, idx) => {
       const badgeCls = it.source === 'official' ? 'off' : (it.source === 'community' ? 'com' : '');
-      const badgeTxt = it.source === 'official' ? 'Official HZ' : (it.source === 'community' ? 'Community' : 'VST3 Port');
+      const badgeTxt = it.source === 'official' ? 'Official HZ' : (it.source === 'community' ? 'Community' : '3rd-Party Test');
       const saved = window.hertzAuth && window.hertzAuth.isSaved(it.id);
       const authorHtml = it.authorUid
         ? `<a href="profile.html?u=${encodeURIComponent(it.authorUid)}">${esc(it.author || it.brand)}</a>`
-        : esc(it.author || it.brand);
+        : esc(it.originalOwner || it.author || it.brand);
+      const noticeHtml = it.disclaimer
+        ? `<div style="font:11.5px/1.45 var(--mono);color:#a9afb8;background:#0d0e11;padding:8px 11px;border-radius:10px">Not made by Spades · Original by ${esc(it.originalOwner || it.brand)} (tested in-house)</div>`
+        : '';
       return `<article class="mcard" data-idx="${idx}">
         <div class="mhead">
           ${it.shot ? `<img class="bgshot" src="${esc(it.shot)}" alt="${esc(it.name)}" loading="lazy"><img class="ic-mini" src="${esc(it.icon)}" alt="">` : `<img class="bigicon" src="${esc(it.icon)}" alt="${esc(it.name)}">`}
@@ -82,6 +85,7 @@
             <span class="mcat">${esc(it.category || it.type)}</span>
           </div>
           <p class="mdesc">${esc(it.description || 'Self-contained .hzfx plugin for Hertz DAW.')}</p>
+          ${noticeHtml}
           <div class="mspecs">
             <span>${it.params || 0} knobs</span>
             <span>${it.presets || 0} presets</span>
@@ -119,8 +123,13 @@
     const it = allItems.find(x => x.id === btn.dataset.inspect); if (!it) return;
     document.getElementById('detIcon').src = it.icon || 'assets/icon.png';
     document.getElementById('detTitle').textContent = it.name;
-    document.getElementById('detSub').textContent = `${it.brand || it.author} · ${it.category} · ${it.type} · v${it.version}`;
+    document.getElementById('detSub').textContent = `${it.originalOwner || it.brand || it.author} · ${it.category} · ${it.type} · v${it.version}`;
     document.getElementById('detDesc').textContent = it.description || 'Self-contained .hzfx plugin ready for Hertz DAW.';
+    const disc = document.getElementById('detDisclaimer');
+    if (disc) {
+      if (it.disclaimer) { disc.textContent = it.disclaimer; disc.style.display = 'block'; }
+      else { disc.style.display = 'none'; }
+    }
     document.getElementById('detMeta').innerHTML = `
       <span>ID: ${esc(it.id)}</span>
       <span>Engine: ${esc(it.engine || 'native')}</span>

@@ -1,11 +1,6 @@
 # Raw unoptimized source media (optimized versions live in assets/app/)
 screenshots/
 
-# Debug APK is 157 MB (exceeds GitHub's 100 MB per-file limit).
-# Upload Hertz-Beta.apk to GitHub Releases (supports up to 2 GB) or Firebase Storage,
-# then set INSTALL_URL in js/main.js to the release download URL.
-downloads/Hertz-Beta.apk
-
 # Local dev sandbox runtime data (live site uses Firebase Auth/Firestore/Storage)
 downloads/community/*
 !downloads/community/.gitkeep

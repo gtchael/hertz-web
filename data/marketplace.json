@@ -183,7 +183,7 @@
         "id":  "com.hertzdaw.captured.drumtastic",
         "file":  "Drumtastic.hzfx",
         "name":  "Drumtastic",
-        "brand":  "Spades",
+        "brand":  "Audiolatry",
         "type":  "instrument",
         "category":  "Drums",
         "version":  "1.0.0",
@@ -196,14 +196,16 @@
         "shot":  "assets/app/drumtastic.jpg",
         "downloadUrl":  "downloads/hzfx/Drumtastic.hzfx",
         "source":  "converted",
-        "author":  "Spades Lab",
-        "verified":  true
+        "author":  "Audiolatry",
+        "verified":  true,
+        "originalOwner":  "Audiolatry",
+        "disclaimer":  "Not made or owned by Spades. Original VST3 by Audiolatry — converted and tested by Spades to verify .hzfx compatibility."
     },
     {
         "id":  "com.hertzdaw.converted.graillon3",
         "file":  "Graillon3.hzfx",
         "name":  "Graillon 3",
-        "brand":  "Spades",
+        "brand":  "Auburn Sounds",
         "type":  "effect",
         "category":  "Pitch \u0026 Vocal",
         "version":  "3.0.0",
@@ -216,14 +218,16 @@
         "shot":  "assets/app/graillon.jpg",
         "downloadUrl":  "downloads/hzfx/Graillon3.hzfx",
         "source":  "converted",
-        "author":  "Spades Lab",
-        "verified":  true
+        "author":  "Auburn Sounds",
+        "verified":  true,
+        "originalOwner":  "Auburn Sounds",
+        "disclaimer":  "Not made or owned by Spades. Original plugin by Auburn Sounds — converted and tested by Spades to verify .hzfx compatibility."
     },
     {
         "id":  "com.hertzdaw.converted.surgext",
         "file":  "SurgeXT.hzfx",
         "name":  "Surge XT",
-        "brand":  "Spades",
+        "brand":  "Surge Synth Team",
         "type":  "instrument",
         "category":  "Synthesizer",
         "version":  "1.3.0",
@@ -236,7 +240,9 @@
         "shot":  "assets/app/surge.jpg",
         "downloadUrl":  "downloads/hzfx/SurgeXT.hzfx",
         "source":  "converted",
-        "author":  "Spades Lab",
-        "verified":  true
+        "author":  "Surge Synth Team",
+        "verified":  true,
+        "originalOwner":  "Surge Synth Team",
+        "disclaimer":  "Not made or owned by Spades. Original open-source VST3 by Surge Synth Team — converted and tested by Spades to verify .hzfx compatibility."
     }
 ]
