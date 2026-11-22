@@ -1,0 +1,26 @@
+{
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Spades Hertz",
+        "supportEmail": "spades.gm.ch@gmail.com",
+        "authorizedRedirectUris": [
+          "https://hertz-fb-ch.firebaseapp.com/__/auth/handler",
+          "http://localhost:5173"
+        ]
+      }
+    }
+  },
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "server.js",
+      "screenshots/**",
+      "downloads/Hertz-Beta.apk",
+      "**/.*"
+    ]
+  }
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>.hzfx Marketplace — Hertz Hub · Spades</title>
+<meta name="description" content="Download official HZ instruments, converted VST3 ports, and community .hzfx plugins — or sign in and drag-and-drop your own .hzfx to share with Hertz DAW users.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Urbanist:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+
+<section class="phero" data-theme="dark" style="min-height:68vh;padding-bottom:60px">
+  <canvas class="wave" data-dark="1" style="position:absolute;left:0;right:0;top:16%;height:48%;width:100%;opacity:.5"></canvas>
+  <div class="wrap">
+    <div class="eyebrow rv">Hertz Hub · Beta Marketplace</div>
+    <h1 class="h-xl" data-chars>Drop a .hzfx. <span class="metal">Play it everywhere.</span></h1>
+    <div class="phero-meta">
+      <p class="lead rv d1">Download official Spades instruments, converted VST3 ports, and community plugins — or tap <b>+</b> to drag and drop your own .hzfx right into the marketplace.</p>
+      <div class="rv d2" style="display:flex;gap:12px;flex-wrap:wrap">
+        <button class="plus-btn" type="button" data-open-drop><span class="pl-i">+</span>Drop your .hzfx</button>
+        <a class="cta ghost" href="hzfx.html#build">How to build one</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-theme="dark" style="padding-top:30px">
+  <div class="wrap">
+    <div class="mbar">
+      <div class="mfilters">
+        <button class="mfilt on" data-f="all" type="button">All</button>
+        <button class="mfilt" data-f="official" type="button">Official HZ</button>
+        <button class="mfilt" data-f="converted" type="button">VST3 Ports</button>
+        <button class="mfilt" data-f="instrument" type="button">Instruments</button>
+        <button class="mfilt" data-f="effect" type="button">Effects</button>
+        <button class="mfilt" data-f="community" type="button">Community</button>
+      </div>
+      <div class="mright">
+        <input class="msearch" id="msearch" type="search" placeholder="Search plugins, categories…">
+        <span class="small mono" id="mcount">Loading…</span>
+      </div>
+    </div>
+
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+</section>
+
+<section class="sec" data-theme="light">
+  <div class="wrap">
+    <div class="contact-strip rv">
+      <div>
+        <div class="eyebrow" style="margin-bottom:14px">Partner with Spades</div>
+        <h3>Want your plugin featured on Hertz Hub?</h3>
+        <p class="lead" style="margin-top:10px">For plugin partnerships, beta testing, press or business inquiries, reach us directly.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:14px">
+        <a class="mail" href="mailto:spades.gm.ch@gmail.com?subject=Spades%20%E2%80%94%20Hertz%20Marketplace">spades.gm.ch@gmail.com</a>
+        <a class="cta" href="mailto:spades.gm.ch@gmail.com?subject=Spades%20%E2%80%94%20Business%20Inquiry">Email Spades</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Floating + button -->
+<button class="fab-plus" type="button" data-open-drop title="Drop a .hzfx plugin" aria-label="Drop a .hzfx plugin">+</button>
+
+<!-- Whole-window drag & drop overlay -->
+<div class="drag-overlay" id="dragOverlay">
+  <div class="box">
+    <div class="plus-big">+</div>
+    <h3 style="font:800 32px var(--brand);letter-spacing:-.03em">Drop your .hzfx here</h3>
+    <p style="color:#969ca6;margin-top:8px">Release to inspect manifest.json and publish to Hertz Marketplace.</p>
+  </div>
+</div>
+
+<!-- Drop .hzfx modal -->
+<div class="modal" id="dropModal" aria-hidden="true">
+  <div class="mbox">
+    <button class="mclose" data-close-drop aria-label="Close">×</button>
+    <div class="eyebrow" style="margin-bottom:14px">Publish .hzfx</div>
+    <h3>Drop your plugin</h3>
+    <p class="sub" id="upAuthorLabel">Upload a validated .hzfx archive for Hertz users to download.</p>
+    <div class="merr" id="dzErr"></div>
+    <input id="hzfxInput" type="file" accept=".hzfx" hidden>
+    <div class="dropzone" id="dropzone">
+      <div class="dz-plus">+</div>
+      <b>Drag &amp; drop your .hzfx file</b>
+      <span>or click to browse · we'll read manifest.json &amp; dsp.wasm automatically</span>
+    </div>
+    <div class="dz-preview" id="dzPreview">
+      <img id="dzIcon" src="assets/icon.png" alt="">
+      <div style="flex:1;min-width:0">
+        <b id="dzFileTitle" style="color:#fff;font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis">plugin.hzfx</b>
+        <div class="dz-checks" id="dzChecks"></div>
+      </div>
+      <button type="button" id="dzChange" class="det-btn" style="height:32px;padding:0 12px;border-radius:999px;background:#23262c;color:#fff;font-size:12px">Change</button>
+    </div>
+    <form id="dropForm">
+      <div id="upFormFields" style="display:none">
+        <div class="fld"><label>Plugin name</label><input id="upName" required></div>
+        <div class="fgrid">
+          <div class="fld"><label>Type</label><select id="upType"><option value="instrument">Instrument</option><option value="effect">Effect</option></select></div>
+          <div class="fld"><label>Category</label><input id="upCat" placeholder="Synth, Drums, Reverb…"></div>
+        </div>
+        <div class="fld"><label>Short description</label><textarea id="upDesc" placeholder="What does your plugin sound like?"></textarea></div>
+      </div>
+      <div class="prog" id="dzProg"><i></i></div>
+      <button class="mbtn" id="pubBtn" type="submit" disabled>Publish to Marketplace</button>
+    </form>
+  </div>
+</div>
+
+<!-- Plugin details modal -->
+<div class="modal" id="detModal" aria-hidden="true">
+  <div class="mbox">
+    <button class="mclose" data-close-det aria-label="Close">×</button>
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+      <img id="detIcon" src="assets/icon.png" alt="" style="width:56px;height:56px;border-radius:14px;object-fit:cover">
+      <div><h3 id="detTitle" style="margin:0;font-size:26px">Plugin</h3><div id="detSub" style="font-size:13px;color:#969ca6"></div></div>
+    </div>
+    <div id="detShotWrap" style="margin-bottom:18px;border-radius:16px;overflow:hidden"><img id="detShot" src="" alt="" style="width:100%"></div>
+    <p id="detDesc" style="font-size:15px;line-height:1.65;color:#c9cdd3;margin-bottom:16px"></p>
+    <div class="dz-checks" id="detMeta" style="margin-bottom:22px"></div>
+    <a class="mbtn" id="detDl" href="#">Download .hzfx ↓</a>
+    <div class="mnote">How to use: open Hertz DAW → Plugin Manager → Import .hzfx → select this file.</div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/marketplace.js"></script>
+</body></html>

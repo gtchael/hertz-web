@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>.hzfx — Plugins in a single file · Spades</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Urbanist:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+
+<section class="phero" data-theme="dark">
+  <canvas class="wave" data-dark="1" style="position:absolute;left:0;right:0;top:20%;height:44%;width:100%;opacity:.55"></canvas>
+  <div class="wrap">
+    <div class="crumbs rv">The .hzfx format</div>
+    <h1 class="h-xl" data-chars style="margin-top:24px">A plugin in <span class="metal">one single file.</span></h1>
+    <div class="phero-meta">
+      <p class="lead rv d1">Think of .hzfx like an MP3 — but instead of a song, it carries a whole instrument or effect: its sound, its knobs and its look. Drop it into Hertz and play.</p>
+      <div class="chip-row rv d2"><span class="chip">Android</span><span class="chip">iOS</span><span class="chip">Desktop</span><span class="chip">Offline</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pin-sec" data-theme="silver">
+  <div class="pin-inner wrap">
+    <p class="statement" data-words>Computer plugins are built only for computers. A .hzfx keeps the sound, the brain and the face of a plugin in separate pieces — so the same file plays perfectly on a phone, a tablet or a desktop.</p>
+  </div>
+</section>
+
+<!-- simple explanation -->
+<section class="sec" data-theme="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow rv">In plain words</div><h2 class="h-l rv">Three ideas <span class="lite">behind .hzfx</span></h2></div>
+      <p class="lead rv d1">You don't need to be technical to use it. Here is everything that matters.</p>
+    </div>
+    <div class="bento">
+      <div class="card s2 inkbg rv"><span class="tag" style="color:#6f747c">01 · One box</span><h3>Everything packed together</h3><p>A .hzfx is a neat box (a ZIP file). Inside: the sounds, the instructions for how to play them and the pictures for the knobs.</p><div class="huge">01</div></div>
+      <div class="card s2 metalbg rv d1"><span class="tag">02 · Plays everywhere</span><h3>One file, every device</h3><p>The same file works on Android, iOS and desktop. No separate version for each phone.</p><div class="huge">02</div></div>
+      <div class="card s2 rv d2"><span class="tag">03 · Light on your phone</span><h3>Loads only what you play</h3><p>Hertz reads the label first (in under 5 milliseconds) and only loads sounds when you actually use them.</p><div class="huge">03</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- explorer -->
+<section class="sec" data-theme="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow rv">Look inside</div><h2 class="h-l" data-chars>Open the box. <span class="lite">Tap a file.</span></h2></div>
+      <p class="lead rv">Every .hzfx has the same simple layout. Each file has one job.</p>
+    </div>
+    <div class="explorer rv" data-explorer></div>
+    <div class="rail" style="--n:4;margin-top:14px">
+      <div class="rv"><div class="n"><span>manifest.json</span></div><h4>The label</h4><p>Name, type, brand, icon, presets and every knob's range.</p></div>
+      <div class="rv d1"><div class="n"><span>dsp_graph.json</span></div><h4>The sound engine</h4><p>Which Hertz engine plays it and how the samples are mapped.</p></div>
+      <div class="rv d2"><div class="n"><span>dsp.wasm</span></div><h4>The brain</h4><p>Portable code for custom effects — runs on any device.</p></div>
+      <div class="rv d3"><div class="n"><span>ui.json + ui/</span></div><h4>The face</h4><p>Knob positions, backgrounds and animated knob images.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- how hertz plays it -->
+<section class="sec" data-theme="light">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow rv">When you tap it</div><h2 class="h-l rv">What Hertz does <span class="lite">in a blink.</span></h2></div>
+      <p class="lead rv">From download to sound in three steps.</p>
+    </div>
+    <div class="rail" style="--n:3">
+      <div class="rv"><div class="n"><span>01</span><span>SAFE</span></div><h4>Checks it</h4><p>Hertz makes sure the file is genuine and safe before anything is unpacked into your plugin library.</p></div>
+      <div class="rv d1"><div class="n"><span>02</span><span>LIGHT</span></div><h4>Reads the label</h4><p>Only the label and sound map are read first. Sounds and images load when you need them; unused kits are released from memory.</p></div>
+      <div class="rv d2"><div class="n"><span>03</span><span>LIVE</span></div><h4>Plays in real time</h4><p>Hertz's native audio engine plays it with studio-grade smoothness — no clicks, no zipper noise, no lag.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WE MADE IT HAPPEN -->
+<section class="sec" data-theme="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow rv">We made it happen</div><h2 class="h-l" data-chars>Desktop VST3 plugins, <span class="metal">running on a phone.</span></h2></div>
+      <p class="lead rv">We built a converter that turns real computer plugins into .hzfx — keeping their sound and their original look. These three are running inside Hertz on Android right now.</p>
+    </div>
+    <div class="made">
+      <figure class="rv"><img src="assets/app/graillon.jpg" alt=""><figcaption><b>Graillon 3</b><span>Vocal pitch &amp; FX — converted from VST3</span></figcaption></figure>
+      <figure class="rv d1"><img src="assets/app/surge.jpg" alt=""><figcaption><b>Surge XT</b><span>Synthesizer — converted from VST3</span></figcaption></figure>
+      <figure class="rv d2"><img src="assets/app/drumtastic.jpg" alt=""><figcaption><b>Drumtastic</b><span>Drum machine — converted from VST3</span></figcaption></figure>
+    </div>
+    <div class="frame-l rv" style="margin-top:16px"><img src="assets/app/pluginmgr.jpg" alt="Hertz Plugin Manager with converted plugins"></div>
+    <p class="small rv" style="margin-top:14px">Hertz Plugin Manager — converted plugins verified and ready to load.</p>
+  </div>
+</section>
+
+<!-- BUILD TUTORIAL -->
+<section class="sec" data-theme="light" id="build">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow rv">Build your own</div><h2 class="h-l" data-chars>Make a .hzfx <span class="lite">in six steps.</span></h2></div>
+      <p class="lead rv">No Android Studio. No Xcode. If you can export WAV files and edit a text file, you can make an instrument.</p>
+    </div>
+    <div class="tut">
+      <nav class="tut-nav">
+        <a href="#s1" class="on"><span>01</span>Pick your path</a>
+        <a href="#s2"><span>02</span>Prepare your sounds</a>
+        <a href="#s3"><span>03</span>Write the label</a>
+        <a href="#s4"><span>04</span>Map the sound</a>
+        <a href="#s5"><span>05</span>Design the face</a>
+        <a href="#s6"><span>06</span>Pack &amp; play</a>
+      </nav>
+      <div>
+        <div class="tstep" id="s1"><h3>Pick your path</h3><p>Choose what you want to make. Most people start with a drum kit — it's the easiest.</p>
+          <div class="tips"><div class="tip"><b>Drum machine</b><p>8 pads from your own one-shots. Engine: drum_sampler_8pad.</p></div><div class="tip"><b>Piano / synth</b><p>Multi-sampled notes that play across the keyboard. Engine: melodic_multisampler.</p></div><div class="tip"><b>Reverb / cabinet</b><p>Load an impulse response WAV. Engine: effect_convolver_fx.</p></div><div class="tip"><b>Custom effect</b><p>Write DSP in C++, Rust or Faust and compile to dsp.wasm.</p></div></div></div>
+        <div class="tstep" id="s2"><h3>Prepare your sounds</h3><p>Clean audio makes a great plugin — and keeps it small on phones.</p>
+          <div class="tips"><div class="tip"><b>Format</b><p>16-bit PCM stereo WAV, 44.1 or 48 kHz.</p></div><div class="tip"><b>Trim &amp; level</b><p>Cut silence at start and end. Peak just below −0.5 dBFS.</p></div><div class="tip"><b>Melodic?</b><p>Sample every 3–4 semitones from C2 to C6.</p></div><div class="tip"><b>Sustain loops</b><p>Set loop points on zero-crossings so long notes never click.</p></div></div></div>
+        <div class="tstep" id="s3"><h3>Write the label — manifest.json</h3><p>Tell Hertz what your plugin is called and which knobs it has. Use "log" for frequencies and "linear" for volume, pan and mix so dragging feels natural.</p>
+<div class="codebox">{
+  <span class="k">"hzfx_version"</span>: <span class="n">1</span>,
+  <span class="k">"id"</span>: <span class="s">"com.yourname.dustykit"</span>,
+  <span class="k">"name"</span>: <span class="s">"Dusty Kit"</span>,
+  <span class="k">"type"</span>: <span class="s">"instrument"</span>,
+  <span class="k">"category"</span>: <span class="s">"Drums"</span>,
+  <span class="k">"icon"</span>: <span class="s">"ui/icon.png"</span>,
+  <span class="k">"parameters"</span>: [
+    { <span class="k">"id"</span>: <span class="s">"tone"</span>, <span class="k">"label"</span>: <span class="s">"Tone"</span>, <span class="k">"min"</span>: <span class="n">200</span>, <span class="k">"max"</span>: <span class="n">20000</span>, <span class="k">"default"</span>: <span class="n">8000</span>, <span class="k">"unit"</span>: <span class="s">"Hz"</span>, <span class="k">"curve"</span>: <span class="s">"log"</span> },
+    { <span class="k">"id"</span>: <span class="s">"gain"</span>, <span class="k">"label"</span>: <span class="s">"Gain"</span>, <span class="k">"min"</span>: <span class="n">-24</span>, <span class="k">"max"</span>: <span class="n">6</span>, <span class="k">"default"</span>: <span class="n">0</span>, <span class="k">"unit"</span>: <span class="s">"dB"</span>, <span class="k">"curve"</span>: <span class="s">"linear"</span> }
+  ]
+}</div></div>
+        <div class="tstep" id="s4"><h3>Map the sound — dsp_graph.json</h3><p>Pick the engine and point each pad or note at a sample. Shared samples live once in samples/pool/.</p>
+<div class="codebox">{
+  <span class="k">"engine"</span>: <span class="s">"drum_sampler_8pad"</span>,
+  <span class="k">"pads"</span>: [
+    { <span class="k">"midi_note"</span>: <span class="n">36</span>, <span class="k">"name"</span>: <span class="s">"Kick"</span>,  <span class="k">"sample"</span>: <span class="s">"samples/pool/kick.wav"</span> },
+    { <span class="k">"midi_note"</span>: <span class="n">38</span>, <span class="k">"name"</span>: <span class="s">"Snare"</span>, <span class="k">"sample"</span>: <span class="s">"samples/pool/snare.wav"</span> }
+  ]
+}</div></div>
+        <div class="tstep" id="s5"><h3>Design the face — ui.json</h3><p>Use a ready-made Hertz template, or draw your own skin. Every param_id must match an id from your manifest.</p>
+          <div class="tips"><div class="tip"><b>Size</b><p>Landscape, around 780×420 to 1000×560. Hertz handles fit and pinch-zoom.</p></div><div class="tip"><b>Knob images</b><p>Vertical filmstrips: 16–24 frames for knobs, 2 for switches.</p></div><div class="tip"><b>Controls</b><p>rotary_knob, vertical_slider, horizontal_slider or toggle.</p></div><div class="tip"><b>Free touch features</b><p>Drag, double-tap reset, haptics and value pop-ups come automatically.</p></div></div></div>
+        <div class="tstep" id="s6"><h3>Pack &amp; play</h3><p>Run hzpack to check everything and zip it into one shareable file. Then import it in Hertz's Plugin Manager.</p>
+          <div class="term"><div class="tb"><i></i><i></i><i></i><span>hzpack</span></div><pre data-term="$ hzpack build ./DustyKit --out DustyKit.hzfx|  checking manifest.json … ok|  checking dsp_graph.json … ok (drum_sampler_8pad)|  matching param ids … 2/2|  deduplicating samples … 8 → 7 (SHA-256)|  injecting ui/icon.png … ok|  verifying dsp.wasm header … \0asm v1|✓ DustyKit.hzfx  (3.1 MB)  ready for Hertz"></pre></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bigcta" data-theme="dark">
+  <div class="orb"></div>
+  <div class="wrap">
+    <div class="biglogo rv" data-hz></div>
+    <h2 class="h-l" data-chars>Ready to share <span class="metal">your sound?</span></h2>
+    <div style="margin-top:40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap" class="rv d2"><a class="cta big light" href="marketplace.html">Open Marketplace</a><a class="cta big ghost" href="creators.html" style="color:#fff">Creator guide</a></div>
+  </div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body></html>

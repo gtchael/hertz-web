@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Creator Profile — Hertz · Spades</title>
+<meta name="description" content="Manage your Spades Hertz creator profile, published .hzfx plugins, saved favorites, and account settings.">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Urbanist:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section class="prof-wrap" data-theme="dark">
+  <div class="wrap">
+
+    <!-- Signed-out gate -->
+    <div class="prof-gate" id="profGate" style="display:none">
+      <div class="biglogo" style="width:86px;height:86px;margin-bottom:24px" data-hz></div>
+      <h1>Your Hertz creator studio.</h1>
+      <p>Sign in or create a free Hertz Beta account to customize your profile, save favorite .hzfx plugins, and publish your own instruments and effects.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <button class="cta light" type="button" id="gateSignIn">Sign in</button>
+        <button class="cta ghost" type="button" id="gateSignUp">Create account</button>
+      </div>
+    </div>
+
+    <!-- Profile content -->
+    <div id="profMain" style="display:none">
+      <div class="prof-banner b-obsidian" id="profBanner">
+        <img class="cover" id="profCoverImg" src="" alt="" style="display:none">
+        <input type="file" id="bannerIn" accept="image/*" hidden>
+        <button class="b-edit" id="bannerEditBtn" type="button">Edit cover</button>
+      </div>
+
+      <div class="prof-head">
+        <div class="prof-av" id="profAvBox" title="Change avatar">
+          <span id="profAvInit">S</span>
+          <img id="profAvImg" src="" alt="" style="display:none">
+          <div class="av-ov" id="profAvOv">Photo</div>
+          <input type="file" id="avatarIn" accept="image/*" hidden>
+        </div>
+
+        <div class="prof-id">
+          <div class="prof-name-row">
+            <h1 id="profName">Creator</h1>
+            <span class="chip" id="profRoleChip">Producer</span>
+            <span class="beta-tag" style="background:#f1f2f4;color:var(--ink)">Beta</span>
+          </div>
+          <div class="prof-handle" id="profHandle">@creator</div>
+          <p class="prof-bio" id="profBio"></p>
+          <div class="prof-meta" id="profMeta"></div>
+          <div class="prof-links" id="profLinks"></div>
+        </div>
+
+        <div class="prof-actions" id="profActions">
+          <a class="plus-btn" href="marketplace.html#drop"><span class="pl-i">+</span>Drop .hzfx</a>
+          <button class="cta ghost" type="button" id="jumpEditBtn">Edit profile</button>
+        </div>
+      </div>
+
+      <div class="prof-stats">
+        <div class="pstat"><b id="stPlugins">0</b><span>Published .hzfx</span></div>
+        <div class="pstat"><b id="stSaved">0</b><span>Saved plugins</span></div>
+        <div class="pstat"><b id="stVerified">Beta</b><span>Account status</span></div>
+        <div class="pstat"><b id="stJoined">—</b><span>Member since</span></div>
+      </div>
+
+      <div class="ptabs" id="profTabs">
+        <button class="ptab on" data-ptab="plugins" type="button">My .hzfx Plugins</button>
+        <button class="ptab" data-ptab="saved" type="button">Saved Favorites</button>
+        <button class="ptab" data-ptab="edit" type="button" data-owner-only>Edit Profile</button>
+        <button class="ptab" data-ptab="security" type="button" data-owner-only>Account &amp; Security</button>
+      </div>
+
+      <!-- TAB 1: My .hzfx Plugins -->
+      <div class="ppane on" id="pane-plugins">
+        <div class="mgrid" id="myPluginsGrid"></div>
+      </div>
+
+      <!-- TAB 2: Saved Favorites -->
+      <div class="ppane" id="pane-saved">
+        <div class="mgrid" id="savedPluginsGrid"></div>
+      </div>
+
+      <!-- TAB 3: Edit Profile -->
+      <div class="ppane" id="pane-edit">
+        <form id="editProfileForm" class="pform-grid">
+          <div class="pcard-box">
+            <h2>Identity &amp; Studio</h2>
+            <p class="sub">Everything here updates your public Hertz Hub profile and navbar badge immediately.</p>
+            <div class="fgrid">
+              <div class="fld"><label>Display name</label><input id="efName" required maxlength="40"></div>
+              <div class="fld"><label>Creator handle</label><input id="efHandle" placeholder="@yourname" maxlength="24"></div>
+            </div>
+            <div class="fgrid">
+              <div class="fld"><label>Role / Specialty</label>
+                <select id="efRole">
+                  <option>Sound Designer &amp; Producer</option>
+                  <option>Beatmaker</option>
+                  <option>DSP Programmer</option>
+                  <option>UI &amp; Skin Designer</option>
+                  <option>Vocalist &amp; Engineer</option>
+                  <option>Music Producer</option>
+                </select>
+              </div>
+              <div class="fld"><label>Location</label><input id="efLoc" placeholder="City, Country" maxlength="50"></div>
+            </div>
+            <div class="fld"><label>Bio</label><textarea id="efBio" placeholder="Tell other Hertz producers about your sound, genres, or plugins…" maxlength="280"></textarea></div>
+            <div class="fld"><label>Studio setup &amp; gear</label><input id="efGear" placeholder="e.g. Hertz DAW Beta · Pixel / iPad · Synt HZ" maxlength="100"></div>
+            <div class="fld">
+              <label>Cover style (or click "Edit cover" on banner to upload an image)</label>
+              <div class="b-presets" id="bannerPresets">
+                <button type="button" class="b-pre prof-banner b-obsidian" data-bp="b-obsidian" title="Obsidian"></button>
+                <button type="button" class="b-pre prof-banner b-chrome" data-bp="b-chrome" title="Chrome"></button>
+                <button type="button" class="b-pre prof-banner b-steel" data-bp="b-steel" title="Brushed Steel"></button>
+                <button type="button" class="b-pre prof-banner b-wave" data-bp="b-wave" title="Graphite"></button>
+              </div>
+            </div>
+            <button class="mbtn" type="submit" style="margin-top:14px">Save profile changes</button>
+          </div>
+
+          <div class="pcard-box">
+            <h2>Social &amp; Links</h2>
+            <p class="sub">Help collaborators and listeners find your music or source code.</p>
+            <div class="fld"><label>Website</label><input id="efWeb" type="url" placeholder="https://yourstudio.com"></div>
+            <div class="fld"><label>YouTube</label><input id="efYt" type="url" placeholder="https://youtube.com/@you"></div>
+            <div class="fld"><label>SoundCloud</label><input id="efSc" type="url" placeholder="https://soundcloud.com/you"></div>
+            <div class="fld"><label>Instagram</label><input id="efIg" type="url" placeholder="https://instagram.com/you"></div>
+            <div class="fld"><label>GitHub</label><input id="efGh" type="url" placeholder="https://github.com/you"></div>
+            <button class="mbtn alt" type="button" id="clearBannerBtn" style="margin-top:10px">Reset custom cover image</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB 4: Account & Security -->
+      <div class="ppane" id="pane-security">
+        <div class="pform-grid">
+          <div class="pcard-box">
+            <h2>Account &amp; Password</h2>
+            <p class="sub">Manage your login credentials and email verification.</p>
+            <div class="trow">
+              <div><b id="secEmail">you@studio.com</b><span id="secVerifyTxt">Email verification status</span></div>
+              <button class="det-btn" id="secVerifyBtn" type="button">Verify email</button>
+            </div>
+            <form id="passForm" style="margin-top:20px">
+              <div class="fld"><label>New password</label><input id="secNewPass" type="password" minlength="6" autocomplete="new-password" placeholder="Enter new password (6+ chars)"></div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="mbtn" type="submit" style="flex:1">Update password</button>
+                <button class="mbtn alt" type="button" id="secResetBtn" style="flex:1">Email reset link</button>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <div class="pcard-box">
+              <h2>Preferences &amp; Data</h2>
+              <p class="sub">Control privacy and export your Hertz Hub data.</p>
+              <div class="trow"><div><b>Public creator profile</b><span>Allow others to view your bio and published .hzfx</span></div><button type="button" class="switch" data-pref="publicProfile"></button></div>
+              <div class="trow"><div><b>Show email for collabs</b><span>Display your email on your public profile</span></div><button type="button" class="switch" data-pref="showEmail"></button></div>
+              <div class="trow"><div><b>Hertz Beta updates</b><span>Receive notes about new APK builds &amp; .hzfx tools</span></div><button type="button" class="switch" data-pref="betaAlerts"></button></div>
+              <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
+                <button class="mbtn alt" type="button" id="exportDataBtn" style="flex:1">Export profile JSON</button>
+                <button class="mbtn alt" type="button" id="secSignOutBtn" style="flex:1">Sign out</button>
+              </div>
+            </div>
+
+            <div class="pcard-box danger-box">
+              <h2>Danger zone</h2>
+              <p class="sub">Permanently remove your Hertz Hub account and profile settings.</p>
+              <button class="mbtn danger" type="button" id="deleteAcctBtn">Delete my account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Edit uploaded .hzfx plugin modal -->
+<div class="modal" id="editPlugModal" aria-hidden="true">
+  <div class="mbox">
+    <button class="mclose" data-close-ep aria-label="Close">×</button>
+    <div class="eyebrow" style="margin-bottom:14px">Edit Plugin</div>
+    <h3>Update listing</h3>
+    <p class="sub">Edit how your .hzfx appears in the Hertz Marketplace.</p>
+    <form id="editPlugForm">
+      <input type="hidden" id="epId">
+      <div class="fld"><label>Plugin name</label><input id="epName" required></div>
+      <div class="fld"><label>Category</label><input id="epCat"></div>
+      <div class="fld"><label>Description</label><textarea id="epDesc"></textarea></div>
+      <button class="mbtn" type="submit">Save listing</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/profile.js"></script>
+</body></html>

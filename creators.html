@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hertz Hub — Creators · Spades</title>
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Urbanist:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+
+<section class="phero" data-theme="silver">
+  <div class="glow"><i></i><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="crumbs rv">Hertz Hub · Creators</div>
+    <h1 class="h-xl" data-chars style="margin-top:24px">Make sounds for <span class="lite">every pocket.</span></h1>
+    <div class="phero-meta">
+      <p class="lead rv d1" style="color:#3d4148">Sound designers, beatmakers, UI artists and DSP developers — build .hzfx instruments and effects that run on any phone, tablet or desktop with Hertz.</p>
+      <div class="rv d2" style="display:flex;gap:12px;flex-wrap:wrap"><a class="cta" href="hzfx.html#build">Step-by-step guide</a><a class="cta ghost" href="#rules">Creator rules</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-theme="dark" id="tiers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow rv">Three paths</div><h2 class="h-l" data-chars>Pick the path <span class="lite">that fits your skills.</span></h2></div>
+      <p class="lead rv">No Android Studio or Xcode — on any path.</p>
+    </div>
+    <div class="bento">
+      <div class="card s2 rv"><span class="tag">01 · No coding</span><h3>Sound designer &amp; beatmaker</h3><p>Custom drum machines, pianos and synths, IR reverbs and guitar cabs.</p><div class="chip-row" style="margin-top:20px"><span class="chip">WAV</span><span class="chip">JSON</span><span class="chip">hzpack</span></div></div>
+      <div class="card s2 metalbg rv d1"><span class="tag">02 · Visual</span><h3>UI designer + sound designer</h3><p>Branded instruments and effects with your own knobs, switches and pads.</p><div class="chip-row" style="margin-top:20px"><span class="chip">Figma</span><span class="chip">Blender</span><span class="chip">KnobMan</span></div></div>
+      <div class="card s2 inkbg rv d2"><span class="tag" style="color:#6f747c">03 · Code</span><h3>Audio DSP programmer</h3><p>Original effects and synths with your own math, compiled once for every device.</p><div class="chip-row" style="margin-top:20px"><span class="chip" style="color:#fff">C++</span><span class="chip" style="color:#fff">Rust</span><span class="chip" style="color:#fff">Faust</span><span class="chip" style="color:#fff">Cmajor</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-theme="dark" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <div class="eyebrow rv">Inspiration</div>
+      <h2 class="h-l rv">This is what <span class="lite">a .hzfx can be.</span></h2>
+      <p class="lead rv d1" style="margin-top:24px">Every plugin in the HZ collection is a .hzfx — with custom faceplates, animated knobs, presets and kits. Yours can look and feel just as good.</p>
+      <div class="chip-row rv d2" style="margin-top:28px"><span class="chip">Custom skins</span><span class="chip">Filmstrip knobs</span><span class="chip">Preset banks</span><span class="chip">Multi-kit drums</span></div>
+    </div>
+    <div class="frame-l rv d1" data-tilt><img src="assets/app/woa.jpg" alt="Woa HZ plugin"></div>
+  </div>
+</section>
+
+<section class="sec" data-theme="light" id="rules">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><div class="eyebrow rv">Creator rules</div><h2 class="h-l" data-chars>Five rules for <span class="lite">a great .hzfx</span></h2></div>
+      <p class="lead rv">Follow these and your plugin will feel native on every device.</p>
+    </div>
+    <div class="acc rv">
+      <details open><summary><span class="n">01</span>Match every parameter ID<span class="pl"></span></summary><div class="body">Every <b>param_id</b> in ui.json and presets.json must match an <b>id</b> declared in manifest.json and used by dsp_graph.json or dsp.wasm. Always set accurate <b>min</b>, <b>max</b>, <b>default</b> and <b>curve</b> — "log" for frequencies like 20–20000 Hz, "linear" for gain, pan and mix — so touch dragging feels natural.</div></details>
+      <details><summary><span class="n">02</span>Keep audio mobile-friendly<span class="pl"></span></summary><div class="body"><ul><li>Export <b>16-bit PCM stereo WAV</b> at 44.1 or 48 kHz — Hertz compensates sample rates automatically.</li><li>Trim leading and trailing silence; normalize peaks below <b>−0.5 dBFS</b>.</li><li>Store shared hits once in <b>samples/pool/</b> by content hash so multi-kit packs stay small.</li><li>Melodic instruments: sample every <b>3–4 semitones (C2–C6)</b> with zero-crossing loop points.</li></ul></div></details>
+      <details><summary><span class="n">03</span>Design for touch<span class="pl"></span></summary><div class="body"><ul><li>Landscape canvas around <b>780×420 to 1000×560</b>; the plugin viewport handles fit, pinch-zoom and resizing.</li><li>Vertical filmstrips with equal-height frames: <b>16–24</b> for knobs and sliders, <b>2</b> for toggles, crisp alpha.</li><li>Declare <b>rotary_knob</b>, <b>vertical_slider</b>, <b>horizontal_slider</b> or <b>toggle</b> — drag gestures, double-tap reset, haptics and value pop-ups are automatic.</li></ul></div></details>
+      <details><summary><span class="n">04</span>Respect the real-time audio thread<span class="pl"></span></summary><div class="body"><ul><li><b>Zero</b> heap allocations, file I/O or mutex locks inside the process callback.</li><li>Smooth every parameter per sample to prevent zipper noise; zero-initialize delay lines.</li><li>Clamp filter frequencies below <b>0.45 × sampleRate</b> and guard against denormals and NaN/Inf.</li></ul></div></details>
+      <details><summary><span class="n">05</span>Pack &amp; validate<span class="pl"></span></summary><div class="body">Run <b>hzpack</b> to validate JSON schemas, inject the ui/icon.png badge, verify dsp.wasm and output a single shareable <b>.hzfx</b>.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-theme="dark" id="hzpack">
+  <div class="wrap two">
+    <div>
+      <div class="eyebrow rv">hzpack CLI</div>
+      <h2 class="h-l" data-chars>One command. <span class="lite">One file.</span></h2>
+      <p class="lead rv d1" style="margin-top:24px">hzpack checks your manifest, matches every knob to its parameter, removes duplicate samples, verifies the code and zips it all into a .hzfx that's ready to share.</p>
+      <div class="rail rv d2" style="--n:2;margin-top:34px">
+        <div><div class="n"><span>INPUT</span></div><h4>A folder</h4><p>manifest.json, dsp_graph.json, ui.json, ui/ and samples/</p></div>
+        <div><div class="n"><span>OUTPUT</span></div><h4>A .hzfx</h4><p>Validated, deduplicated, ready for the Plugin Manager.</p></div>
+      </div>
+    </div>
+    <div class="term rv d1"><div class="tb"><i></i><i></i><i></i><span>~/plugins</span></div><pre data-term="$ hzpack build ./VelvetKeys --out VelvetKeys.hzfx|  manifest.json … ok (instrument · Keys)|  dsp_graph.json … ok (melodic_multisampler)|  zones … 13 (C2 – C6) · loops at zero-crossings|  ui.json … 6 controls · 6 filmstrips|  param ids … 6/6 matched|  samples … 13 → 13 · 16-bit stereo|✓ VelvetKeys.hzfx  (9.4 MB)|$ hzpack verify VelvetKeys.hzfx|✓ valid · hzfx_version 1"></pre></div>
+  </div>
+</section>
+
+<section class="bigcta" data-theme="dark">
+  <div class="orb"></div>
+  <div class="wrap">
+    <div class="biglogo rv" data-hz></div>
+    <h2 class="h-l" data-chars>Build it. Pack it. <span class="metal">Share it.</span></h2>
+    <div style="margin-top:40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap" class="rv d2"><a class="cta big light" href="marketplace.html#drop">Drop your .hzfx</a><a class="cta big ghost" href="hzfx.html#build" style="color:#fff">Start the guide</a></div>
+  </div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+</body></html>
