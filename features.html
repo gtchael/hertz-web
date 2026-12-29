@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The DAW — Hertz · Spades</title>
+<title>The DAW — Hertz · LES Industries: Audio Enterprise Department</title>
+<meta name="description" content="Explore every screen of Hertz DAW by LES Industries: Audio Enterprise Department — live UI videos, Titanium phone tour, interactive Synt HZ knob demo, and 9 stock .hzfx plugins.">
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Urbanist:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,56 +14,104 @@
 <section class="phero" data-theme="light" style="min-height:auto;padding-bottom:110px">
   <div class="glow"><i></i><i></i><i></i><i></i></div>
   <div class="wrap">
-    <div class="crumbs rv">The DAW</div>
-    <h1 class="h-xl" data-chars style="margin-top:24px;max-width:1100px">Everything a studio does. <span class="lite">Shaped for your fingertips.</span></h1>
-    <div class="vidwrap rv d2" style="margin-top:70px">
-      <div class="frame-l"><video id="tour" src="assets/app/tour.mp4" poster="assets/app/tour.jpg" autoplay muted loop playsinline></video></div>
-      <a href="#" class="cta light snd" data-snd="tour">Sound on</a>
+    <div class="les-dept-pill rv">
+      <img src="assets/les-logo-black.png" alt="LES Industries">
+      <span>Audio Enterprise Department · The DAW</span>
+    </div>
+    <h1 class="h-xl" data-chars style="margin-top:6px;max-width:1120px">Everything a studio does. <span class="lite">Shaped for your fingertips.</span></h1>
+    <div class="teasers-duo rv d2" style="margin-top:56px">
+      <div class="reel-hero">
+        <div class="reel-stage">
+          <video id="tour" src="assets/app/hertz-teaser.mp4" poster="assets/app/hertz-teaser-poster.jpg" autoplay muted loop playsinline></video>
+          <div class="reel-bar">
+            <span class="reel-pill">Official Teaser I · Kinetic Cut</span>
+            <div class="reel-actions">
+              <button class="reel-btn dark" type="button" data-vplay="tour">Pause</button>
+              <button class="reel-btn" type="button" data-snd="tour"><span data-lbl>Sound on</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reel-hero">
+        <div class="reel-stage">
+          <video id="tour2" src="assets/app/hertz-teaser-2.mp4" poster="assets/app/hertz-teaser-2-poster.jpg" autoplay muted loop playsinline></video>
+          <div class="reel-bar">
+            <span class="reel-pill">Official Teaser II · 60 FPS Showcase</span>
+            <div class="reel-actions">
+              <button class="reel-btn dark" type="button" data-vplay="tour2">Pause</button>
+              <button class="reel-btn" type="button" data-snd="tour2"><span data-lbl>Sound on</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reels-grid" style="margin-top:20px">
+      <article class="reel-card rv">
+        <div class="vwrap"><video src="assets/app/clip-playlist.mp4" poster="assets/app/clip-playlist.jpg" autoplay muted loop playsinline></video><span class="vtag">Playlist &amp; Vinyl</span></div>
+        <div class="vinfo"><b>High-Res Waveforms &amp; Vinyl Deck</b><p>Scrub clockwise or counter-clockwise on the tactile vinyl disc. Tap the disc to play or pause — zero clutter.</p></div>
+      </article>
+      <article class="reel-card rv d1">
+        <div class="vwrap"><video src="assets/app/clip-mixer.mp4" poster="assets/app/clip-mixer.jpg" autoplay muted loop playsinline></video><span class="vtag">Mixer &amp; FX</span></div>
+        <div class="vinfo"><b>FL-Style Track-Matched Mixer</b><p>Every mixer insert automatically mirrors its Playlist track color with smooth faders and real-time stereo metering.</p></div>
+      </article>
+      <article class="reel-card rv d2">
+        <div class="vwrap"><video src="assets/app/clip-vst3-hzfx.mp4" poster="assets/app/clip-vst3-hzfx.jpg" autoplay muted loop playsinline></video><span class="vtag">Real Plugin GUIs</span></div>
+        <div class="vinfo"><b>Simulated FX &amp; VST3 Skins</b><p>Tap any FX slot to open its authentic visual interface — complete with rotary filmstrips and live visualizers.</p></div>
+      </article>
     </div>
   </div>
 </section>
 
+<!-- HORIZONTAL TITANIUM PHONE TOUR -->
 <section class="hscroll" data-theme="dark">
   <div class="htrack">
-    <div class="intro"><div class="eyebrow">Take the tour</div><h2 class="h-l">Every screen, <span class="lite">built for touch.</span></h2><p class="lead" style="margin-top:24px">Scroll through the real Hertz app — every image here is a screenshot from a phone.</p></div>
-    <figure><div class="frame-l"><img src="assets/app/home.jpg" alt=""></div><figcaption><b>Sessions</b><span>Start new, open a project or quick-record.</span></figcaption></figure>
-    <figure><div class="frame-l"><img src="assets/app/playlist.jpg" alt=""></div><figcaption><b>Playlist</b><span>Arrange patterns and audio clips.</span></figcaption></figure>
-    <figure><div class="frame-l"><img src="assets/app/pianoroll.jpg" alt=""></div><figcaption><b>Piano roll</b><span>Draw melodies, chords and velocity.</span></figcaption></figure>
-    <figure><div class="frame-l"><img src="assets/app/inspector.jpg" alt=""></div><figcaption><b>Track inspector</b><span>Volume, pan, stereo, pitch and fine-tune.</span></figcaption></figure>
-    <figure><div class="frame-l"><img src="assets/app/mixer.jpg" alt=""></div><figcaption><b>Mixer</b><span>Inserts, effect slots and live meters.</span></figcaption></figure>
-    <figure><div class="frame-l"><img src="assets/app/boogs.jpg" alt=""></div><figcaption><b>Plugin window</b><span>Zoom, resize and play any plugin.</span></figcaption></figure>
+    <div class="intro">
+      <div class="eyebrow">Real Phone Captures</div>
+      <h2 class="h-l">Every screen, <span class="lite">built for touch.</span></h2>
+      <p class="lead" style="margin-top:24px">Scroll through the latest monochrome OLED Hertz DAW — every screen below is a real capture in portrait &amp; landscape.</p>
+    </div>
+    <figure class="phone-shot"><img src="assets/app/phone_home.png" alt="Hertz Home Screen"><figcaption><b>Monochrome OLED Home</b><span>Animated 3-scene showcase hero, huge vinyl carousel, and 5-mode sort &amp; filter.</span></figcaption></figure>
+    <figure class="phone-shot"><img src="assets/app/phone_playlist.png" alt="Hertz Playlist Screen"><figcaption><b>Playlist &amp; Vinyl Dock</b><span>5-icon top bar, real bipolar PCM waveforms, track color &amp; icon pickers, and scrubbable vinyl.</span></figcaption></figure>
+    <figure class="phone-shot"><img src="assets/app/phone_rack.png" alt="Hertz Channel Rack"><figcaption><b>Channel Rack</b><span>FL-style boxed step sequencer with tap-to-type mixer insert routing.</span></figcaption></figure>
+    <figure class="phone-shot"><img src="assets/app/phone_piano.png" alt="Hertz Piano Roll"><figcaption><b>Piano Roll</b><span>Alternating-bar shading, smooth 808 pitch slides, and zero-lag note editing.</span></figcaption></figure>
+    <figure class="phone-shot"><img src="assets/app/phone_mixer.png" alt="Hertz Mixer"><figcaption><b>FL-Colored Mixer</b><span>Track-colored channel strips, 3-band EQ, real FX rack slots, and live master meters.</span></figcaption></figure>
+    <figure class="phone-shot"><img src="assets/app/phone_surgext.png" alt="Surge XT in Hertz"><figcaption><b>Surge XT (.hzfx)</b><span>Desktop hybrid synth ported to mobile with authentic skin and multi-sampled banks.</span></figcaption></figure>
+    <figure class="phone-shot"><img src="assets/app/phone_graillon3.png" alt="Graillon 3 in Hertz"><figcaption><b>Graillon 3 (.hzfx)</b><span>Vocal live changer running natively in Hertz with real rotary knobs &amp; pitch meter.</span></figcaption></figure>
   </div>
 </section>
 
+<!-- BENTO CAPABILITIES -->
 <section class="sec" data-theme="dark">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow rv">Specialties</div><h2 class="h-l" data-chars>Pro features, <span class="lite">no learning curve.</span></h2></div>
-      <p class="lead rv">Everything you'd expect from a computer studio — rethought for a touchscreen.</p>
+      <div><div class="eyebrow rv">What's New in Hertz</div><h2 class="h-l" data-chars>Pro features, <span class="lite">no learning curve.</span></h2></div>
+      <p class="lead rv">Combining FL Studio depth with BandLab simplicity — engineered for effortless portrait and landscape production.</p>
     </div>
     <div class="bento">
-      <div class="card s4 metalbg rv"><span class="tag">Engine</span><h3>Studio-grade sound, zero lag</h3><p>A native audio engine (AAudio on Android, CoreAudio on iOS) keeps playback smooth and click-free, even with many tracks and effects running.</p><div class="huge">0ms</div></div>
-      <div class="card s2 inkbg rv d1"><span class="tag" style="color:#6f747c">Templates</span><h3>Start in seconds</h3><p>Beat Maker, Vocal &amp; Guitar, Synth &amp; Bass Lab and more.</p></div>
-      <div class="card s2 rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h16"/></svg></div><span class="tag">Arrange</span><h3>Playlist &amp; patterns</h3><p>Loop, slice and snap clips across tracks.</p></div>
-      <div class="card s2 rv d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4v16M10 4v16M16 4v16M4 9h4M10 14h4M16 7h4"/></svg></div><span class="tag">Compose</span><h3>Piano roll &amp; pitch slides</h3><p>Draw chords, step beats and smooth FL-style glide notes for 808 slides and synth bends.</p></div>
-      <div class="card s2 rv d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 12c2.5-6 5.5-6 8 0s5.5 6 8 0 2.5-4 4-4"/></svg></div><span class="tag">Modulate</span><h3>LFO on any knob</h3><p>Bind tempo-synced or Hz LFOs (Sine, Tri, Saw, Square, S&amp;H) to any fader, slider or plugin knob.</p></div>
-      <div class="card s3 rv"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-4"/></svg></div><span class="tag">Touch</span><h3>Knobs that feel real</h3><p>Drag to turn, double-tap to reset, attach an LFO, feel haptics and see the value pop up as you move.</p></div>
-      <div class="card s3 rv d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></div><span class="tag">Plugins</span><h3>Pinch, zoom, resize</h3><p>Every .hzfx plugin window fits your phone or tablet cleanly.</p></div>
-      <div class="card s2 rv"><span class="tag">Mix</span><h3>Full mixer</h3><p>Insert channels, effect slots, 3-band EQ and live meters.</p></div>
-      <div class="card s2 rv d1"><span class="tag">Sync</span><h3>One Hertz account</h3><p>Sign in inside the app with the same account as Hertz Hub — syncing your profile and studio defaults.</p></div>
-      <div class="card s2 inkbg rv d2"><span class="tag" style="color:#6f747c">Anywhere</span><h3>Works offline</h3><p>No connection required to record, sequence or mix.</p></div>
+      <div class="card s4 metalbg rv"><span class="tag">C++17 Audio Engine</span><h3>Anti-popping sound, zero lag</h3><p>Lock-free native audio (AAudio on Android, CoreAudio on iOS) with 15 ms per-sample parameter smoothing and zero-crossing loops — eliminating clicks and pops on stock and converted VST3 plugins.</p><div class="huge">0pop</div></div>
+      <div class="card s2 inkbg rv d1"><span class="tag" style="color:#6f747c">Vinyl Transport</span><h3>Spin to scrub</h3><p>Tap the vinyl disc to play/pause or spin clockwise and counter-clockwise to scrub smoothly through your track.</p></div>
+      <div class="card s2 rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h3l2-6 4 12 3-8 2 2h4"/></svg></div><span class="tag">Waveforms</span><h3>True continuous waveforms</h3><p>Imported MP3 and WAV clips render crisp, high-resolution bipolar waveforms right on the playlist timeline.</p></div>
+      <div class="card s2 rv d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4v16M10 4v16M16 4v16M4 9h4M10 14h4M16 7h4"/></svg></div><span class="tag">Compose</span><h3>Piano roll &amp; pitch slides</h3><p>FL-style alternating-bar shading, smooth 808 slide notes, chord stamps, and optimized touch response.</p></div>
+      <div class="card s2 rv d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 16c4-10 6 4 10-6s6 8 10-4"/><circle cx="7" cy="11" r="2"/><circle cx="15" cy="12" r="2"/></svg></div><span class="tag">Modulate</span><h3>Point-based LFO curves</h3><p>Add, drag, and sculpt custom automation points directly on an interactive LFO curve for any track or FX target.</p></div>
+      <div class="card s3 rv"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 14h5"/></svg></div><span class="tag">Rack &amp; Routing</span><h3>Typeable mixer inserts</h3><p>Boxed FL-style step buttons with direct tap-to-type mixer insert assignment and visual track color &amp; icon pickers.</p></div>
+      <div class="card s3 rv d1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></div><span class="tag">Real Plugin GUIs</span><h3>Pinch, zoom, tweak real skins</h3><p>Every stock and converted .hzfx plugin opens its full simulated hardware/VST interface with live visualizers.</p></div>
+      <div class="card s2 rv"><span class="tag">Mix</span><h3>Track-matched mixer</h3><p>Every channel automatically matches its Playlist track color with real-time master &amp; insert VU meters.</p></div>
+      <div class="card s2 rv d1"><span class="tag">UI / UX</span><h3>5-icon top bar</h3><p>Instant switching between Playlist, Rack, Piano Roll, Mixer, and minimal grouped Project Settings.</p></div>
+      <div class="card s2 inkbg rv d2"><span class="tag" style="color:#6f747c">Anywhere</span><h3>Portrait &amp; Landscape</h3><p>Works completely offline with instant turntable session loading in both orientations.</p></div>
     </div>
   </div>
 </section>
 
+<!-- LIVE SYNTH DEMO -->
 <section class="sec" data-theme="light">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow rv">Sound design</div><h2 class="h-l" data-chars>Turn a knob. <span class="lite">Hear it change.</span></h2></div>
-      <p class="lead rv">This is the feel of a Hertz synth. Press play, then drag the knobs up and down. Double-tap a knob to reset it.</p>
+      <div><div class="eyebrow rv">Interactive Sound Design</div><h2 class="h-l" data-chars>Turn a knob. <span class="lite">Hear it change.</span></h2></div>
+      <p class="lead rv">Try the touch feel of a Hertz synth right here. Press play, drag the metallic knobs up and down, or double-tap any knob to reset.</p>
     </div>
     <div class="synthbox rv" data-synth>
-      <div class="top"><b><span class="hz-logo" data-hz></span> Synt HZ · demo</b><a class="cta light" href="#" data-synth-play>Play sound</a></div>
+      <div class="top"><b><span class="hz-logo" data-hz></span> Synt HZ · live web demo</b><a class="cta light" href="#" data-synth-play>Play sound</a></div>
       <div class="scope"><canvas></canvas></div>
       <div class="knob-demo" style="margin-top:34px">
         <div class="kn" data-id="cutoff" data-min="80" data-max="12000" data-def="900" data-curve="log" data-unit="Hz"><div class="k"><div class="cap"></div></div><div class="lbl">Cutoff</div><div class="val"></div></div>
@@ -74,32 +123,40 @@
   </div>
 </section>
 
+<!-- 9 STOCK PLUGINS -->
 <section class="sec" data-theme="dark">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="eyebrow rv">The HZ collection</div><h2 class="h-l" data-chars>Nine plugins, <span class="metal">made by Spades.</span></h2></div>
-      <p class="lead rv">Native instruments and effects built specially for Hertz — each with its own hand-crafted look.</p>
+      <div><div class="eyebrow rv">The HZ Collection</div><h2 class="h-l" data-chars>Nine plugins, <span class="metal">by LES Industries.</span></h2></div>
+      <p class="lead rv">Hand-crafted instruments and effects built in-house by our Audio Enterprise Department — bundled free inside Hertz DAW.</p>
     </div>
     <div class="pgal">
-      <div class="pcard wide rv"><div class="shot"><img src="assets/app/boogs.jpg" alt=""></div><div class="info"><div><b>Boogs HZ</b><span>Drum machine with 8 pads and ready-made kits like Trap 808 and Boom Bap.</span></div><em>Drums</em></div></div>
-      <div class="pcard rv d1"><div class="shot"><img src="assets/app/synt.jpg" alt=""></div><div class="info"><div><b>Synt HZ</b><span>Analog-style synth for leads, pads &amp; bass.</span></div><em>Synth</em></div></div>
-      <div class="pcard rv d2"><div class="shot"><img src="assets/app/grande.jpg" alt=""></div><div class="info"><div><b>Grande HZ</b><span>Concert grand, upright and lo-fi pianos.</span></div><em>Piano</em></div></div>
-      <div class="pcard rv"><div class="shot"><img src="assets/app/hertzeq.jpg" alt=""></div><div class="info"><div><b>Hertz EQ</b><span>7-band EQ with a live spectrum.</span></div><em>EQ</em></div></div>
-      <div class="pcard rv d1"><div class="shot"><img src="assets/app/autune.jpg" alt=""></div><div class="info"><div><b>Autune HZ</b><span>Pitch correction for vocals.</span></div><em>Vocals</em></div></div>
-      <div class="pcard rv d2"><div class="shot"><img src="assets/app/voclean.jpg" alt=""></div><div class="info"><div><b>Voclean HZ</b><span>Clean, radio-ready vocals in one step.</span></div><em>Vocals</em></div></div>
-      <div class="pcard rv"><div class="shot"><img src="assets/app/verb.jpg" alt=""></div><div class="info"><div><b>Verb HZ</b><span>Rooms, halls, plates and shimmer.</span></div><em>Reverb</em></div></div>
-      <div class="pcard rv d1"><div class="shot"><img src="assets/app/woa.jpg" alt=""></div><div class="info"><div><b>Woa HZ</b><span>Tape echo, dub and ping-pong delays.</span></div><em>Delay</em></div></div>
-      <div class="pcard rv d2"><div class="shot"><img src="assets/app/crus.jpg" alt=""></div><div class="info"><div><b>Crus HZ</b><span>Tube warmth, tape drive, fuzz &amp; bitcrush.</span></div><em>Drive</em></div></div>
+      <div class="pcard wide rv"><div class="shot"><img src="assets/app/boogs.jpg" alt="Boogs HZ"></div><div class="info"><div><b>Boogs HZ</b><span>8-pad drum machine with Trap 808, Boom-Bap, House and Drill kits.</span></div><em>Drums</em></div></div>
+      <div class="pcard rv d1"><div class="shot"><img src="assets/app/synt.jpg" alt="Synt HZ"></div><div class="info"><div><b>Synt HZ</b><span>Analog-style poly synth for leads, pads &amp; bass.</span></div><em>Synth</em></div></div>
+      <div class="pcard rv d2"><div class="shot"><img src="assets/app/grande.jpg" alt="Grande HZ"></div><div class="info"><div><b>Grande HZ</b><span>Concert grand, upright, electric and lo-fi tape pianos.</span></div><em>Piano</em></div></div>
+      <div class="pcard rv"><div class="shot"><img src="assets/app/hertzeq.jpg" alt="Hertz EQ"></div><div class="info"><div><b>Hertz EQ</b><span>7-band parametric EQ with live spectrum analyzer.</span></div><em>EQ</em></div></div>
+      <div class="pcard rv d1"><div class="shot"><img src="assets/app/autune.jpg" alt="Autune HZ"></div><div class="info"><div><b>Autune HZ</b><span>Real-time vocal pitch correction with formant control.</span></div><em>Vocals</em></div></div>
+      <div class="pcard rv d2"><div class="shot"><img src="assets/app/voclean.jpg" alt="Voclean HZ"></div><div class="info"><div><b>Voclean HZ</b><span>One-knob noise removal, de-essing &amp; radio clarity.</span></div><em>Vocals</em></div></div>
+      <div class="pcard rv"><div class="shot"><img src="assets/app/verb.jpg" alt="Verb HZ"></div><div class="info"><div><b>Verb HZ</b><span>Rooms, halls, plates, cathedral and shimmer reverbs.</span></div><em>Reverb</em></div></div>
+      <div class="pcard rv d1"><div class="shot"><img src="assets/app/woa.jpg" alt="Woa HZ"></div><div class="info"><div><b>Woa HZ</b><span>Tape echo, dub BBD and ping-pong rhythmic delays.</span></div><em>Delay</em></div></div>
+      <div class="pcard rv d2"><div class="shot"><img src="assets/app/crus.jpg" alt="Crus HZ"></div><div class="info"><div><b>Crus HZ</b><span>Tube warmth, tape drive, fuzz &amp; bitcrush saturation.</span></div><em>Drive</em></div></div>
     </div>
   </div>
 </section>
 
+<!-- BETA CTA -->
 <section class="bigcta" data-theme="dark">
   <div class="orb"></div>
   <div class="wrap">
-    <div class="biglogo rv" data-hz></div>
-    <h2 class="h-xl" data-chars>Your studio <span class="metal">is ready.</span></h2>
-    <div style="margin-top:46px" class="rv d2"><a class="cta big light" href="download.html">Get Hertz</a></div>
+    <div class="biglogo-les rv">
+      <img class="les-big" src="assets/les-logo-white.png" alt="LES Industries">
+      <span>Audio Enterprise Department · HERTZ DAW</span>
+    </div>
+    <h2 class="h-xl" data-chars>Beta rolling out <span class="metal">soon.</span></h2>
+    <div style="margin-top:42px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap" class="rv d2">
+      <a class="cta big discord" href="https://discord.gg/qsxU8dGppy" target="_blank" rel="noopener">Join Beta Discord</a>
+      <a class="cta big light" href="download.html">Beta Rollout Page</a>
+    </div>
   </div>
 </section>
 </main>

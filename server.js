@@ -1,6 +1,7 @@
-// Spades · Hertz server — static files, Range video streaming, APK/HZFX downloads & beta community upload
+// LES Industries · Audio Enterprise Department · Hertz server — static files, Range video streaming & .hzfx downloads
 const http = require('http'), fs = require('fs'), path = require('path');
 const root = __dirname, port = process.env.PORT || 5173;
+const UPLOADS_LOCKED = true; // Flip to false upon official release to open community .hzfx submissions
 const commDir = path.join(root, 'downloads', 'community');
 const commIcons = path.join(root, 'assets', 'hub-icons', 'community');
 const commFile = path.join(root, 'data', 'community.json');
@@ -14,7 +15,7 @@ const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.ico': 'image/x-icon',
   '.json': 'application/json; charset=utf-8', '.mp4': 'video/mp4',
-  '.apk': 'application/vnd.android.package-archive', '.hzfx': 'application/octet-stream'
+  '.hzfx': 'application/octet-stream'
 };
 
 const json = (res, code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' }); res.end(JSON.stringify(obj)); };
@@ -79,6 +80,7 @@ http.createServer((req, res) => {
   }
 
   if (req.method === 'POST' && urlPath === '/api/upload') {
+    if (UPLOADS_LOCKED) return json(res, 403, { error: 'Community .hzfx uploads are locked until official release.' });
     const chunks = []; let total = 0;
     req.on('data', c => { total += c.length; if (total > 80 * 1024 * 1024) { req.destroy(); return; } chunks.push(c); });
     req.on('end', () => {
@@ -135,7 +137,7 @@ http.createServer((req, res) => {
     const ext = path.extname(f).toLowerCase();
     const ct = types[ext] || 'application/octet-stream';
     const headers = { 'Content-Type': ct, 'Accept-Ranges': 'bytes' };
-    if (ext === '.apk' || ext === '.hzfx') headers['Content-Disposition'] = `attachment; filename="${path.basename(f)}"`;
+    if (ext === '.hzfx') headers['Content-Disposition'] = `attachment; filename="${path.basename(f)}"`;
     const range = req.headers.range;
     if (range) {
       const m = range.match(/bytes=(\d*)-(\d*)/);
@@ -147,4 +149,4 @@ http.createServer((req, res) => {
     res.writeHead(200, { ...headers, 'Content-Length': st.size });
     fs.createReadStream(f).pipe(res);
   });
-}).listen(port, () => console.log(`Spades · Hertz running at http://localhost:${port}`));
+}).listen(port, () => console.log(`LES Industries · Hertz running at http://localhost:${port}`));

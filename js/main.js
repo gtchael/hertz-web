@@ -1,42 +1,100 @@
-/* SPADES · HERTZ — shared interactions */
-const INSTALL_URL = 'downloads/Hertz-Beta.apk';
+/* LES INDUSTRIES · AUDIO ENTERPRISE DEPARTMENT · HERTZ DAW — shared interactions */
+const DISCORD_URL = 'https://discord.gg/qsxU8dGppy';
 
-const PAGES = [['index.html','Home'],['features.html','The DAW'],['hzfx.html','.hzfx'],['marketplace.html','Marketplace'],['creators.html','Creators']];
+const PAGES = [
+  ['index.html', 'Home'],
+  ['features.html', 'The DAW'],
+  ['hzfx.html', '.hzfx'],
+  ['marketplace.html', 'Marketplace'],
+  ['creators.html', 'Creators']
+];
 const HZ_SVG = '<svg viewBox="96 106 800 800" fill="currentColor"><path d="M166.65 768.1C158.95 768.1 152.4 765.3 147.05 759.7 141.7 754.3 139 747.7 139 739.75 139 732.3 141.7 725.9 147.05 720.5 152.4 714.9 158.95 712.1 166.65 712.1 174.6 712.1 181.2 714.9 186.6 720.5 192.2 725.9 195 732.3 195 739.75 195 747.7 192.2 754.3 186.6 759.7 181.2 765.3 174.6 768.1 166.65 768.1Z"/><path d="M525.2 551.35V768H476.2V561.15C476.2 542 471.5 524.6 462.2 509 452.9 493.4 440.4 480.9 424.75 471.55 409.1 462.2 391.7 457.55 372.6 457.55 353.7 457.55 336.3 462.2 320.45 471.55 304.8 480.9 292.3 493.4 283 509 273.7 524.6 269 542 269 561.15V768H220V243H269V466.3C281.4 448.6 297.5 434.45 317.3 423.95 337.1 413.45 358.7 408.2 382.05 408.2 408.4 408.2 432.45 414.6 454.15 427.45 475.85 440.3 493.1 457.55 505.95 479.25 518.8 500.95 525.2 525 525.2 551.35Z"/><path d="M852.9 467 623.3 719H852.9V768H554V719L783.6 467H554V418H852.9Z"/></svg>';
+const DISCORD_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>';
 const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
 const arrow = '<svg viewBox="0 0 12 12"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg>';
-const cta = (href, label, cls = '') => `<a class="cta ${cls}" href="${href}">${label}<span class="dot">${arrow}</span></a>`;
+const cta = (href, label, cls = '', ext = false) =>
+  `<a class="cta ${cls}" href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${label}<span class="dot">${arrow}</span></a>`;
 
 /* ---------- chrome: nav, menu, footer, curtain ---------- */
 document.body.insertAdjacentHTML('afterbegin', `
-<div id="curtain"><span class="brand">Spades</span><div class="bar"><i></i></div></div>
+<div id="curtain">
+  <div class="curt-lockup">
+    <img class="curt-les" src="assets/les-logo-white.png" alt="LES Industries">
+    <span class="curt-dept">Audio Enterprise Department · HERTZ DAW</span>
+  </div>
+  <div class="bar"><i></i></div>
+</div>
 <div class="hud" id="hud"></div>
 <nav class="nav">
-  <a class="logo" href="index.html"><span class="hz">${HZ_SVG}</span>Spades<small>HERTZ DAW</small><span class="beta-tag">Beta</span></a>
+  <a class="logo" href="index.html" title="LES Industries — Audio Enterprise Department · HERTZ DAW">
+    <img class="les-mark" src="assets/les-logo-black.png" alt="LES Industries">
+    <span class="dept-sep"></span>
+    <img class="hz-word" src="assets/hertz-wordmark-black.png" alt="HERTZ">
+    <span class="beta-soon-pill"><i class="pulse"></i>Beta Soon</span>
+  </a>
   <ul>${PAGES.map(([h, l]) => `<li><a href="${h}" class="${h === here ? 'on' : ''}">${l}</a></li>`).join('')}</ul>
-  <div class="right"><button class="auth-btn" id="navAuthBtn" type="button">Sign in</button>${cta('download.html', 'Get Beta')}<button class="burger" aria-label="menu"><i></i><i></i></button></div>
+  <div class="right">
+    <a class="disc-btn" href="${DISCORD_URL}" target="_blank" rel="noopener" title="Join Hertz DAW Updates Discord">${DISCORD_SVG}<span>Discord</span></a>
+    <button class="auth-btn" id="navAuthBtn" type="button">Sign in</button>
+    ${cta('download.html', 'Beta Soon')}
+    <button class="burger" aria-label="menu"><i></i><i></i></button>
+  </div>
 </nav>
-<div class="mmenu">${[...PAGES, ['download.html', 'Get Beta']].map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}<a href="#" id="mAuthBtn">Sign in / Sign up</a></div>`);
+<div class="mmenu">
+  ${[...PAGES, ['download.html', 'Beta Rollout']].map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}
+  <a href="${DISCORD_URL}" target="_blank" rel="noopener">Join Discord ↗</a>
+  <a href="#" id="mAuthBtn">Sign in / Sign up</a>
+</div>`);
 
 document.body.insertAdjacentHTML('beforeend', `
 <footer class="foot" data-theme="dark">
   <div class="wrap">
     <div class="cols">
-      <div><p style="font-size:clamp(24px,2.4vw,36px);letter-spacing:-.04em;line-height:1.15;color:#eef0f2;max-width:460px">Desktop-grade plugins.<br><span style="color:#6f747c">Pocket-sized studio.</span></p><div style="margin-top:30px;display:flex;gap:10px;flex-wrap:wrap">${cta('download.html', 'Join the Beta', 'light')}${cta('marketplace.html', 'Marketplace', 'ghost')}</div></div>
-      <div><h6>Product</h6><a href="features.html">The DAW</a><a href="hzfx.html">.hzfx format</a><a href="marketplace.html">.hzfx Marketplace</a><a href="download.html">Beta Download</a></div>
-      <div><h6>Creators</h6><a href="creators.html">Hertz Hub</a><a href="hzfx.html#build">Build a .hzfx</a><a href="marketplace.html#drop">Drop a .hzfx</a><a href="creators.html#rules">Creator rules</a></div>
-      <div><h6>Business &amp; Contact</h6><a href="mailto:spades.gm.ch@gmail.com?subject=Spades%20%E2%80%94%20Business%20Inquiry">spades.gm.ch@gmail.com</a><a href="mailto:spades.gm.ch@gmail.com?subject=Hertz%20Beta%20Feedback">Send Beta feedback</a><a href="#" data-top>Back to top ↑</a></div>
+      <div>
+        <div class="les-foot-brand">
+          <img src="assets/les-logo-white.png" alt="LES Industries">
+          <span>Audio Enterprise Department</span>
+        </div>
+        <p style="font-size:clamp(22px,2.2vw,34px);letter-spacing:-.04em;line-height:1.15;color:#eef0f2;max-width:470px">Desktop-grade plugins.<br><span style="color:#6f747c">Pocket-sized studio. Beta rolling out soon.</span></p>
+        <div style="margin-top:28px;display:flex;gap:10px;flex-wrap:wrap">
+          ${cta(DISCORD_URL, 'Join Discord', 'discord', true)}
+          ${cta('download.html', 'Beta Rollout', 'light')}
+          ${cta('marketplace.html', 'Marketplace', 'ghost')}
+        </div>
+      </div>
+      <div>
+        <h6>Product</h6>
+        <a href="features.html">The DAW</a>
+        <a href="hzfx.html">How We Did .hzfx</a>
+        <a href="marketplace.html">.hzfx Marketplace</a>
+        <a href="download.html">Beta Rollout (Soon)</a>
+      </div>
+      <div>
+        <h6>Creators &amp; Community</h6>
+        <a href="${DISCORD_URL}" target="_blank" rel="noopener">Official Discord ↗</a>
+        <a href="creators.html">Hertz Hub</a>
+        <a href="hzfx.html#build">Build a .hzfx</a>
+        <a href="marketplace.html#drop">Add .hzfx (Opens at Release)</a>
+      </div>
+      <div>
+        <h6>LES Industries</h6>
+        <a href="mailto:lesindusties@gmail.com?subject=LES%20Industries%20Audio%20Enterprise%20%E2%80%94%20Inquiry">lesindusties@gmail.com</a>
+        <div class="foot-typo">Yes, <b>lesindusties</b> — no "r" (NOT lesindustries@gmail.com!). Google locked changes for 12 months &amp; way too much is built on this account to migrate — a lil woopsie from LES hehe.</div>
+        <a href="${DISCORD_URL}" target="_blank" rel="noopener">Beta Updates Server ↗</a>
+        <a href="mailto:lesindusties@gmail.com?subject=Hertz%20Beta%20Feedback">Send Beta feedback</a>
+        <a href="#" data-top>Back to top ↑</a>
+      </div>
     </div>
-    <div class="word">Spades</div>
-    <div class="bot"><span>© ${new Date().getFullYear()} SPADES — HERTZ DAW (BETA PROGRAM)</span><span>SPADES.GM.CH@GMAIL.COM</span></div>
+    <div class="word">LES INDUSTRIES</div>
+    <div class="bot">
+      <span>© ${new Date().getFullYear()} LES INDUSTRIES · AUDIO ENTERPRISE DEPARTMENT — HERTZ DAW (BETA ROLLING OUT SOON)</span>
+      <span>DISCORD.GG/QSXU8DGPPY · LESINDUSTIES@GMAIL.COM (NO "R" — LIL WOOPSIE HEHE)</span>
+    </div>
   </div>
 </footer>`);
 
 document.querySelectorAll('.cta').forEach(a => { if (!a.querySelector('.dot')) a.insertAdjacentHTML('beforeend', `<span class="dot">${arrow}</span>`) });
-document.querySelectorAll('[data-install]').forEach(a => {
-  a.href = INSTALL_URL;
-  a.setAttribute('download', 'Hertz-Beta.apk');
-});
+document.querySelectorAll('[data-discord]').forEach(a => { a.href = DISCORD_URL; a.target = '_blank'; a.rel = 'noopener'; });
 document.querySelector('.burger').onclick = () => document.body.classList.toggle('menu-open');
 document.querySelector('[data-top]').onclick = e => { e.preventDefault(); window.lenis ? lenis.scrollTo(0) : scrollTo({ top: 0, behavior: 'smooth' }) };
 
@@ -45,7 +103,7 @@ if (sessionStorage.getItem('pt')) { document.body.classList.add('arriving'); ses
 document.addEventListener('click', e => {
   const a = e.target.closest('a'); if (!a) return;
   if (a.hasAttribute('download')) return;
-  const h = a.getAttribute('href'); if (!h || h.startsWith('#') || a.target || /^(https?:|mailto:)/.test(h) || /\.(apk|hzfx)(\?|$)/i.test(h) || e.metaKey || e.ctrlKey) return;
+  const h = a.getAttribute('href'); if (!h || h.startsWith('#') || a.target || /^(https?:|mailto:)/.test(h) || /\.(hzfx)(\?|$)/i.test(h) || e.metaKey || e.ctrlKey) return;
   const dest = new URL(h, location.href);
   if (dest.pathname === location.pathname) {
     e.preventDefault(); document.body.classList.remove('menu-open');
@@ -131,7 +189,7 @@ window.addEventListener('load', () => {
   gsap.registerPlugin(ScrollTrigger);
   if (window.lenis) lenis.on('scroll', ScrollTrigger.update);
 
-  /* theme wash — whole viewport changes colour like the reference */
+  /* theme wash */
   const themed = [...document.querySelectorAll('main [data-theme], footer[data-theme]')];
   const syncTheme = () => {
     const mid = innerHeight * .55;
@@ -177,9 +235,7 @@ window.addEventListener('load', () => {
 
   /* parallax media */
   document.querySelectorAll('[data-speed]').forEach(el => gsap.to(el, { yPercent: -(+el.dataset.speed * 20), ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }));
-  /* subtle hero headline parallax (keeps full opacity so text never fades out) */
   document.querySelectorAll('.phero h1').forEach(h => gsap.to(h, { yPercent: -12, ease: 'none', scrollTrigger: { trigger: h.closest('section'), start: 'top top', end: 'bottom top', scrub: true } }));
-  /* footer wordmark rise */
   gsap.from('.foot .word', { yPercent: 50, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
   ScrollTrigger.refresh();
   if (location.hash) {
@@ -191,35 +247,36 @@ window.addEventListener('load', () => {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { ScrollTrigger.refresh(); syncTheme(); revealVisible(); });
 });
 
-/* ---------- .hzfx explorer ---------- */
+/* ---------- .hzfx v2 explorer ---------- */
 const HZ = {
-  'manifest.json': ['THE CONTRACT', 'Tells the Plugin Manager and Plugin Picker what the plugin is — without loading audio into RAM. Declares hzfx_version, reverse-DNS id, type, category, brand, icon, presets and the canonical parameters[] schema.',
+  'manifest.json': ['THE CONTRACT · v2', 'Tells Hertz Plugin Manager and Picker everything about the plugin in under 5 ms — without loading audio into RAM. Declares hzfx_version 2, reverse-DNS id, type, category, brand, telemetry support and canonical parameters[] schema.',
 `{
-  <k>"hzfx_version"</k>: <n>1</n>,
-  <k>"id"</k>: <s>"com.spades.verbhz"</s>,
+  <k>"hzfx_version"</k>: <n>2</n>,
+  <k>"id"</k>: <s>"com.lesindustries.verbhz"</s>,
   <k>"name"</k>: <s>"Verb HZ"</s>,
   <k>"type"</k>: <s>"effect"</s>,
   <k>"category"</k>: <s>"Reverb"</s>,
-  <k>"brand"</k>: <s>"Spades"</s>,
+  <k>"brand"</k>: <s>"LES Industries"</s>,
   <k>"icon"</k>: <s>"ui/icon.png"</s>,
   <k>"parameters"</k>: [
-    { <k>"id"</k>: <s>"size"</s>,  <k>"min"</k>: <n>0</n>,  <k>"max"</k>: <n>1</n>,     <k>"default"</k>: <n>0.6</n>, <k>"curve"</k>: <s>"linear"</s> },
-    { <k>"id"</k>: <s>"lowcut"</s>, <k>"min"</k>: <n>20</n>, <k>"max"</k>: <n>20000</n>, <k>"unit"</k>: <s>"Hz"</s>,   <k>"curve"</k>: <s>"log"</s> }
+    { <k>"id"</k>: <s>"size"</s>,   <k>"min"</k>: <n>0</n>,  <k>"max"</k>: <n>1</n>,     <k>"default"</k>: <n>0.6</n>, <k>"curve"</k>: <s>"linear"</s> },
+    { <k>"id"</k>: <s>"lowcut"</k>, <k>"min"</k>: <n>20</n>, <k>"max"</k>: <n>20000</n>, <k>"unit"</k>: <s>"Hz"</s>,   <k>"curve"</k>: <s>"log"</s> }
   ]
 }`],
-  'dsp.wasm': ['PORTABLE KERNEL', 'A valid WebAssembly v1 module. For native-engine plugins it is a strict validation signature; for custom C++ / Rust / Faust DSP it is the architecture-independent math kernel — no separate ARM64 and x64 binaries.',
+  'dsp.wasm': ['PORTABLE KERNEL', 'A valid WebAssembly v1 module. For native-engine plugins it provides a strict validation signature; for custom C++ / Rust / Faust DSP it runs architecture-independent audio math with zero separate ARM64/x64 binaries.',
 `<c>// header — validated by HzfxReader</c>
 <n>00 61 73 6D</n>  <c>\\0asm  magic</c>
 <n>01 00 00 00</n>  <c>version 1</c>
 
-<c>// exported kernel (custom DSP path)</c>
+<c>// real-time anti-pop DSP contract</c>
 <k>(func</k> <s>$process</s> (param <s>$in</s> i32) (param <s>$out</s> i32) (param <s>$n</s> i32)
-  <c>;; zero alloc · zero I/O · zero locks</c>
-  <c>;; per-sample smoothing, denormal guard</c>
+  <c>;; zero heap alloc · zero I/O · zero locks</c>
+  <c>;; 15 ms per-sample parameter smoothing + denormal guard</c>
 <k>)</k>`],
-  'dsp_graph.json': ['SOUND ENGINE BLUEPRINT', 'Declares which native real-time engine processes the audio, plus sample-zone mappings, loop points, kit maps, calibration metrics and bus FX routing.',
+  'dsp_graph.json': ['SOUND ENGINE BLUEPRINT', 'Declares which native real-time C++17 engine processes the audio, multi-sample zone mappings with zero-crossing loop crossfades, kit maps, anti-pop envelope calibration, and bus FX routing.',
 `{
   <k>"engine"</k>: <s>"melodic_multisampler"</s>,
+  <k>"anti_pop_ramp_ms"</k>: <n>5.0</n>,
   <k>"zones"</k>: [
     { <k>"midi_note"</k>: <n>48</n>, <k>"min_note"</k>: <n>46</n>, <k>"max_note"</k>: <n>50</n>,
       <k>"sample"</k>: <s>"samples/pool/a94f1c2e.wav"</s>,
@@ -228,7 +285,7 @@ const HZ = {
   ],
   <k>"fx_chain"</k>: [ <s>"parametric_eq_7band"</s>, <s>"effect_convolver_fx"</s> ]
 }`],
-  'ui.json': ['DECOUPLED INTERFACE', 'Either a native template (parametric_eq, drum_pad_machine, melodic_synth) or a pixel-accurate replicated_vst3_skin rendered at exact logical coordinates inside the zoomable HzfxPluginViewport.',
+  'ui.json': ['DECOUPLED INTERFACE + LIVE VISUALIZERS', 'Either a native Hertz template or a pixel-accurate replicated_vst3_skin with mapped controls AND live visualizers[] regions (pitch curve, spectrum, VU, waveform) driven at 60 FPS by real audio telemetry.',
 `{
   <k>"template"</k>: <s>"replicated_vst3_skin"</s>,
   <k>"size"</k>: { <k>"w"</k>: <n>807</n>, <k>"h"</k>: <n>638</n> },
@@ -236,25 +293,27 @@ const HZ = {
   <k>"controls"</k>: [
     { <k>"param_id"</k>: <s>"cutoff"</s>, <k>"type"</k>: <s>"rotary_knob"</s>,
       <k>"x"</k>: <n>412</n>, <k>"y"</k>: <n>188</n>, <k>"w"</k>: <n>64</n>, <k>"h"</k>: <n>64</n>,
-      <k>"sprite"</k>: <s>"ui/sprites/cutoff.png"</s>, <k>"frames"</k>: <n>20</n> },
-    { <k>"param_id"</k>: <s>"bypass"</s>, <k>"type"</k>: <s>"toggle"</s>, <k>"frames"</k>: <n>2</n> }
+      <k>"sprite"</k>: <s>"ui/sprites/cutoff.png"</s>, <k>"frames"</k>: <n>20</n> }
+  ],
+  <k>"visualizers"</k>: [
+    { <k>"kind"</k>: <s>"spectrum_meter"</s>, <k>"x"</k>: <n>120</n>, <k>"y"</k>: <n>64</n>, <k>"w"</k>: <n>340</n>, <k>"h"</k>: <n>110</n> }
   ]
 }`],
-  'presets.json': ['FACTORY BANK', 'An optional standalone preset bank. Every key must match a parameter id declared in manifest.json.',
+  'presets.json': ['FACTORY BANK', 'Optional standalone preset bank. Every key maps directly to a parameter id declared in manifest.json and can crossfade smoothly without audio clicks.',
 `[
   { <k>"name"</k>: <s>"Cathedral"</s>, <k>"values"</k>: { <k>"size"</k>: <n>0.92</n>, <k>"lowcut"</k>: <n>180</n> } },
   { <k>"name"</k>: <s>"Tight Room"</s>, <k>"values"</k>: { <k>"size"</k>: <n>0.21</n>, <k>"lowcut"</k>: <n>90</n> } }
 ]`],
-  'icon.png': ['256 × 256', 'The badge shown in the Plugin Manager and Plugin Picker.', `<c>ui/icon.png</c>\n<c>PNG · 256×256 · RGBA</c>\n\n<k>Plugin Manager</k>  ▸ grid tile\n<k>Plugin Picker</k>   ▸ list row`],
-  'skin_base.png': ['FACEPLATE', 'The static faceplate background for custom or replicated skins — captured from the real plugin window via PrintWindow.', `<c>ui/skin_base.png</c>\n<c>captured: PrintWindow(hwnd, PW_RENDERFULLCONTENT)</c>\n<c>dpi: Per-Monitor Aware v2 → pixel-exact</c>`],
-  'sprites/': ['FILMSTRIPS', 'Vertically stacked PNG filmstrips — 16–24 equal-height frames for knobs and sliders, 2 frames for toggles — sliced on the fly with canvas.drawImageRect.', `<c>ui/sprites/cutoff.png</c>   <n>20</n> frames ▮▮▮▮▮▮▮▮▮▮\n<c>ui/sprites/bypass.png</c>   <n>2</n>  frames ▮▮\n\n<k>frame</k> = round(value × (frames − 1))\n<k>src</k>   = Rect(0, frame × h, w, h)`],
-  'preset_displays/': ['LCD OVERLAYS', 'Cropped LCD display overlays per preset or kit, swapped as the user steps through patches.', `<c>ui/preset_displays/patch_000.png</c>\n<c>ui/preset_displays/patch_001.png</c>\n<c>…</c>`],
-  'samples/pool/': ['DEDUPLICATED AUDIO', 'SHA-256 content-addressed 16-bit PCM stereo WAVs. Shared hits across kits are stored once so multi-kit packs never bloat phone storage. Loaded lazily through an LRU cache.', `<c>samples/pool/</c>\n  <n>a94f1c2e</n>.wav   <s>16-bit · 48 kHz · stereo</s>\n  <n>81bc09d4</n>.wav   <s>16-bit · 44.1 kHz · stereo</s>\n\n<k>LRU</k> keeps active kit + recent → float32 PCM`]
+  'icon.png': ['256 × 256', 'Crisp badge rendered in Hertz Plugin Manager, Channel Rack, and the FX Picker.', `<c>ui/icon.png</c>\n<c>PNG · 256×256 · RGBA</c>\n\n<k>Plugin Manager</k>  ▸ grid tile\n<k>FX Rack Slot</k>   ▸ live plugin badge`],
+  'skin_base.png': ['FACEPLATE', 'High-DPI faceplate background captured cleanly from the real desktop VST2/VST3 window via PrintWindow (Per-Monitor DPI Aware v2).', `<c>ui/skin_base.png</c>\n<c>captured: PrintWindow(hwnd, PW_RENDERFULLCONTENT)</c>\n<c>dpi: Per-Monitor Aware v2 → 1:1 logical pixels</c>`],
+  'sprites/': ['FILMSTRIPS', 'Vertically stacked PNG filmstrips — 16–24 equal-height frames for knobs and sliders, 2 frames for switches — sliced on GPU via drawImageRect at 60 FPS.', `<c>ui/sprites/cutoff.png</c>   <n>20</n> frames ▮▮▮▮▮▮▮▮▮▮\n<c>ui/sprites/bypass.png</c>   <n>2</n>  frames ▮▮\n\n<k>frame</k> = round(value × (frames − 1))\n<k>src</k>   = Rect(0, frame × h, w, h)`],
+  'preset_displays/': ['LCD OVERLAYS', 'Cropped LCD display overlays per preset or kit, swapped cleanly as you browse patches on mobile.', `<c>ui/preset_displays/patch_000.png</c>\n<c>ui/preset_displays/patch_001.png</c>\n<c>…</c>`],
+  'samples/pool/': ['SHA-256 DEDUPLICATED AUDIO', 'Content-addressed 16-bit PCM stereo WAVs. Identical hits across kits are stored once so massive multi-kit banks stay lightweight on phones. Streamed lazily via an LRU float32 cache.', `<c>samples/pool/</c>\n  <n>a94f1c2e</n>.wav   <s>16-bit · 48 kHz · stereo</s>\n  <n>81bc09d4</n>.wav   <s>16-bit · 44.1 kHz · stereo</s>\n\n<k>LRU</k> keeps active kit + recent → zero-pop float32 PCM`]
 };
 const TREE = [['MyPlugin.hzfx', 'root'], ['├── ', 'manifest.json'], ['├── ', 'dsp.wasm'], ['├── ', 'dsp_graph.json'], ['├── ', 'ui.json'], ['├── ', 'presets.json'], ['├── ', 'ui/', 1], ['│   ├── ', 'icon.png'], ['│   ├── ', 'skin_base.png'], ['│   ├── ', 'sprites/'], ['│   └── ', 'preset_displays/'], ['└── ', 'samples/pool/']];
 const fmt = s => s.replace(/<(k|s|n|c)>/g, '<span class="$1">').replace(/<\/(k|s|n|c)>/g, '</span>');
 document.querySelectorAll('[data-explorer]').forEach(ex => {
-  ex.innerHTML = `<div class="ex-tree">${TREE.map(([g, f, d]) => f === 'root' ? `<div class="root">${g}<em>ZIP · v1</em></div>` : `<button class="ex-item ${d ? 'dir' : ''}" data-f="${f}"><span class="gl">${g}</span>${f}</button>`).join('')}</div>
+  ex.innerHTML = `<div class="ex-tree">${TREE.map(([g, f, d]) => f === 'root' ? `<div class="root">${g}<em>ZIP · v2</em></div>` : `<button class="ex-item ${d ? 'dir' : ''}" data-f="${f}"><span class="gl">${g}</span>${f}</button>`).join('')}</div>
   <div class="ex-view"><h3></h3><p></p><div class="ex-code"></div></div>`;
   const h3 = ex.querySelector('h3'), p = ex.querySelector('.ex-view p'), code = ex.querySelector('.ex-code'); let timer;
   const show = f => {
@@ -305,12 +364,10 @@ document.querySelectorAll('canvas.wave').forEach(cv => {
     requestAnimationFrame(d) })(0);
 });
 
-
 /* ==========================================================
    v2 modules
    ========================================================== */
 document.querySelectorAll('[data-hz]').forEach(el => el.innerHTML = HZ_SVG);
-/* initial theme immediately (prevents flash) + enable smooth transitions after paint */
 { const f = document.querySelector('main [data-theme]'); if (f) document.body.dataset.theme = f.dataset.theme; requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready'))) }
 setTimeout(() => { if (!window.ScrollTrigger) document.querySelectorAll('[data-words] .w').forEach(w => w.style.opacity = 1) }, 2500);
 
@@ -370,7 +427,7 @@ document.querySelectorAll('.scope canvas').forEach(cv => {
     requestAnimationFrame(d) })();
 });
 
-/* knob synth — drag knobs, hear the sound change */
+/* knob synth */
 document.querySelectorAll('[data-synth]').forEach(box => {
   const btn = box.querySelector('[data-synth-play]'); let nodes = null, step;
   const val = id => { const k = box.querySelector(`.kn[data-id="${id}"]`); return k ? +k.dataset.value : 0 };
@@ -393,8 +450,35 @@ document.querySelectorAll('[data-synth]').forEach(box => {
     tick(); step = setInterval(tick, 230) });
 });
 
-/* video sound toggle */
-document.querySelectorAll('[data-snd]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); const v = document.getElementById(b.dataset.snd); v.muted = !v.muted; if (v.paused) v.play(); b.firstChild.textContent = v.muted ? 'Sound on' : 'Sound off' }));
+/* video sound & play/pause toggles (auto-mute sibling videos when unmuting one) */
+document.querySelectorAll('[data-snd]').forEach(b => b.addEventListener('click', e => {
+  e.preventDefault();
+  const v = document.getElementById(b.dataset.snd);
+  if (!v) return;
+  const unmuting = v.muted;
+  if (unmuting) {
+    document.querySelectorAll('[data-snd]').forEach(other => {
+      if (other === b) return;
+      const ov = document.getElementById(other.dataset.snd);
+      if (ov && !ov.muted) {
+        ov.muted = true;
+        const ol = other.querySelector('[data-lbl]') || other.firstChild;
+        if (ol) ol.textContent = 'Sound on';
+      }
+    });
+  }
+  v.muted = !v.muted;
+  if (v.paused) v.play();
+  const label = b.querySelector('[data-lbl]') || b.firstChild;
+  if (label) label.textContent = v.muted ? 'Sound on' : 'Mute';
+}));
+document.querySelectorAll('[data-vplay]').forEach(b => b.addEventListener('click', e => {
+  e.preventDefault();
+  const v = document.getElementById(b.dataset.vplay);
+  if (!v) return;
+  if (v.paused) { v.play(); b.textContent = 'Pause'; }
+  else { v.pause(); b.textContent = 'Play'; }
+}));
 
 /* tutorial nav highlight */
 const tnav = document.querySelectorAll('.tut-nav a');

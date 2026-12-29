@@ -16,7 +16,7 @@ window.HERTZ_CATALOG = [
         "shot":  "assets/app/autune.jpg",
         "downloadUrl":  "downloads/hzfx/AutuneHZ.hzfx",
         "source":  "official",
-        "author":  "Spades",
+        "author":  "LES Industries",
         "verified":  true
     },
     {
@@ -36,7 +36,7 @@ window.HERTZ_CATALOG = [
         "shot":  "assets/app/boogs.jpg",
         "downloadUrl":  "downloads/hzfx/BoogsHZ.hzfx",
         "source":  "official",
-        "author":  "Spades",
+        "author":  "LES Industries",
         "verified":  true
     },
     {
@@ -56,7 +56,7 @@ window.HERTZ_CATALOG = [
         "shot":  "assets/app/crus.jpg",
         "downloadUrl":  "downloads/hzfx/CrusHZ.hzfx",
         "source":  "official",
-        "author":  "Spades",
+        "author":  "LES Industries",
         "verified":  true
     },
     {
@@ -76,7 +76,7 @@ window.HERTZ_CATALOG = [
         "shot":  "assets/app/grande.jpg",
         "downloadUrl":  "downloads/hzfx/GrandeHZ.hzfx",
         "source":  "official",
-        "author":  "Spades",
+        "author":  "LES Industries",
         "verified":  true
     },
     {
@@ -96,7 +96,7 @@ window.HERTZ_CATALOG = [
         "shot":  "assets/app/hertzeq.jpg",
         "downloadUrl":  "downloads/hzfx/HertzEQ.hzfx",
         "source":  "official",
-        "author":  "Spades",
+        "author":  "LES Industries",
         "verified":  true
     },
     {
@@ -116,7 +116,7 @@ window.HERTZ_CATALOG = [
         "shot":  "assets/app/synt.jpg",
         "downloadUrl":  "downloads/hzfx/SyntHZ.hzfx",
         "source":  "official",
-        "author":  "Spades",
+        "author":  "LES Industries",
         "verified":  true
     },
     {
@@ -136,7 +136,7 @@ window.HERTZ_CATALOG = [
         "shot":  "assets/app/verb.jpg",
         "downloadUrl":  "downloads/hzfx/VerbHZ.hzfx",
         "source":  "official",
-        "author":  "Spades",
+        "author":  "LES Industries",
         "verified":  true
     },
     {
@@ -156,7 +156,7 @@ window.HERTZ_CATALOG = [
         "shot":  "assets/app/voclean.jpg",
         "downloadUrl":  "downloads/hzfx/VocleanHZ.hzfx",
         "source":  "official",
-        "author":  "Spades",
+        "author":  "LES Industries",
         "verified":  true
     },
     {
@@ -176,7 +176,7 @@ window.HERTZ_CATALOG = [
         "shot":  "assets/app/woa.jpg",
         "downloadUrl":  "downloads/hzfx/WoaHZ.hzfx",
         "source":  "official",
-        "author":  "Spades",
+        "author":  "LES Industries",
         "verified":  true
     },
     {
@@ -187,11 +187,11 @@ window.HERTZ_CATALOG = [
         "type":  "instrument",
         "category":  "Drums",
         "version":  "1.0.0",
-        "description":  "Multi-kit acoustic \u0026 electronic drum ROMpler ported from Windows VST3 to .hzfx.",
+        "description":  "Multi-kit acoustic \u0026 electronic drum ROMpler ported from VST3 to universal .hzfx v2 with 50 factory kits, 32 controls & live pad meters.",
         "engine":  "drum_sampler_8pad",
-        "params":  30,
+        "params":  32,
         "presets":  50,
-        "sizeBytes":  17413737,
+        "sizeBytes":  29209030,
         "icon":  "assets/icon.png",
         "shot":  "assets/app/drumtastic.jpg",
         "downloadUrl":  "downloads/hzfx/Drumtastic.hzfx",
@@ -199,7 +199,7 @@ window.HERTZ_CATALOG = [
         "author":  "Audiolatry",
         "verified":  true,
         "originalOwner":  "Audiolatry",
-        "disclaimer":  "Not made or owned by Spades. Original VST3 by Audiolatry — converted and tested by Spades to verify .hzfx compatibility."
+        "disclaimer":  "Not made or owned by LES Industries. Original VST3 by Audiolatry — converted and tested by LES Industries Audio Enterprise Department to verify .hzfx compatibility."
     },
     {
         "id":  "com.hertzdaw.converted.graillon3",
@@ -209,11 +209,11 @@ window.HERTZ_CATALOG = [
         "type":  "effect",
         "category":  "Pitch \u0026 Vocal",
         "version":  "3.0.0",
-        "description":  "Vocal live changer \u0026 pitch-shifting FX ported from VST3 with replicated skin.",
+        "description":  "Vocal live changer \u0026 pitch-shifting FX ported from VST3 to universal .hzfx v2 with 65 controls, 3 pages, 36 official presets & live pitch wheel.",
         "engine":  "hertz_vocal_tuner_fx",
-        "params":  64,
-        "presets":  6,
-        "sizeBytes":  2561466,
+        "params":  65,
+        "presets":  36,
+        "sizeBytes":  2719979,
         "icon":  "assets/hub-icons/Graillon3.png",
         "shot":  "assets/app/graillon.jpg",
         "downloadUrl":  "downloads/hzfx/Graillon3.hzfx",
@@ -221,7 +221,7 @@ window.HERTZ_CATALOG = [
         "author":  "Auburn Sounds",
         "verified":  true,
         "originalOwner":  "Auburn Sounds",
-        "disclaimer":  "Not made or owned by Spades. Original plugin by Auburn Sounds — converted and tested by Spades to verify .hzfx compatibility."
+        "disclaimer":  "Not made or owned by LES Industries. Original plugin by Auburn Sounds — converted and tested by LES Industries Audio Enterprise Department to verify .hzfx compatibility."
     },
     {
         "id":  "com.hertzdaw.converted.surgext",
@@ -231,11 +231,11 @@ window.HERTZ_CATALOG = [
         "type":  "instrument",
         "category":  "Synthesizer",
         "version":  "1.3.0",
-        "description":  "Hybrid synthesizer with factory patches ported from VST3 to offline .hzfx.",
+        "description":  "Hybrid synthesizer ported from VST3 to universal .hzfx v2 with 80 faceplate controls, 3,019 factory presets across 33 banks & live scopes.",
         "engine":  "melodic_multisampler",
-        "params":  29,
-        "presets":  12,
-        "sizeBytes":  47046266,
+        "params":  80,
+        "presets":  3019,
+        "sizeBytes":  66992506,
         "icon":  "assets/hub-icons/SurgeXT.png",
         "shot":  "assets/app/surge.jpg",
         "downloadUrl":  "downloads/hzfx/SurgeXT.hzfx",
@@ -243,6 +243,6 @@ window.HERTZ_CATALOG = [
         "author":  "Surge Synth Team",
         "verified":  true,
         "originalOwner":  "Surge Synth Team",
-        "disclaimer":  "Not made or owned by Spades. Original open-source VST3 by Surge Synth Team — converted and tested by Spades to verify .hzfx compatibility."
+        "disclaimer":  "Not made or owned by LES Industries. Original open-source VST3 by Surge Synth Team — converted and tested by LES Industries Audio Enterprise Department to verify .hzfx compatibility."
     }
 ];

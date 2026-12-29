@@ -1,5 +1,5 @@
 /* ==========================================================
-   SPADES · HERTZ — Marketplace & Drag-and-Drop .hzfx Studio
+   LES INDUSTRIES · HERTZ — Marketplace & Drag-and-Drop .hzfx Studio
    ========================================================== */
 (async function () {
   const grid = document.getElementById('mgrid');
@@ -10,6 +10,8 @@
   const dropModal = document.getElementById('dropModal');
   const detModal = document.getElementById('detModal');
   const dragOverlay = document.getElementById('dragOverlay');
+  /* Flip to false upon official release to unlock community .hzfx publishing */
+  const UPLOADS_LOCKED = true;
 
   let allItems = [], activeFilter = 'all', query = '';
   let parsed = null; // currently dropped .hzfx
@@ -60,7 +62,7 @@
     const list = filtered();
     countEl.textContent = `${list.length} plugin${list.length === 1 ? '' : 's'} ready`;
     if (!list.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--mute)"><p style="font-size:20px;color:#fff;margin-bottom:10px">No plugins match that filter yet.</p><p>Tap <b>+</b> to drop the first one into this category.</p></div>`;
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--mute)"><p style="font-size:20px;color:#fff;margin-bottom:10px">No plugins in this category yet.</p><p>${UPLOADS_LOCKED ? 'Community .hzfx uploads are locked and will open upon official release.' : 'Tap <b>+</b> to drop the first one into this category.'}</p></div>`;
       return;
     }
     grid.innerHTML = list.map((it, idx) => {
@@ -71,7 +73,7 @@
         ? `<a href="profile.html?u=${encodeURIComponent(it.authorUid)}">${esc(it.author || it.brand)}</a>`
         : esc(it.originalOwner || it.author || it.brand);
       const noticeHtml = it.disclaimer
-        ? `<div style="font:11.5px/1.45 var(--mono);color:#a9afb8;background:#0d0e11;padding:8px 11px;border-radius:10px">Not made by Spades · Original by ${esc(it.originalOwner || it.brand)} (tested in-house)</div>`
+        ? `<div style="font:11.5px/1.45 var(--mono);color:#a9afb8;background:#0d0e11;padding:8px 11px;border-radius:10px">Not made by LES Industries · Original by ${esc(it.originalOwner || it.brand)} (tested in-house)</div>`
         : '';
       return `<article class="mcard" data-idx="${idx}">
         <div class="mhead">
@@ -166,6 +168,13 @@
   }
 
   function openDrop(preFile) {
+    if (UPLOADS_LOCKED) {
+      dropModal.classList.add('on');
+      if (window.hertzAuth && window.hertzAuth.toast) {
+        window.hertzAuth.toast('Add Plugin is locked — opening upon release!');
+      }
+      return;
+    }
     const u = window.hertzAuth ? window.hertzAuth.getUser() : null;
     if (!u) {
       window.hertzAuth.open(() => openDrop(preFile), 'up');
@@ -269,7 +278,9 @@
 
   /* Publish to Firebase Storage + Firestore OR Beta local server */
   document.getElementById('dropForm').addEventListener('submit', async e => {
-    e.preventDefault(); if (!parsed) return;
+    e.preventDefault();
+    if (UPLOADS_LOCKED) { dropModal.classList.add('on'); return; }
+    if (!parsed) return;
     showDzErr(''); pubBtn.disabled = true; prog.classList.add('on'); progBar.style.width = '18%';
     const u = window.hertzAuth.getUser();
     const meta = {

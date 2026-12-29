@@ -1,5 +1,5 @@
 /* ==========================================================
-   SPADES · HERTZ — Firebase Configuration (Project: hertz-fb-ch)
+   LES INDUSTRIES · HERTZ — Firebase Configuration (Project: hertz-fb-ch)
    Get apiKey, messagingSenderId & appId from:
    https://console.firebase.google.com/project/hertz-fb-ch/settings/general
    (Your apps -> Add Web app -> Copy firebaseConfig)

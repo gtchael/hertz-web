@@ -1,5 +1,5 @@
 /* ==========================================================
-   SPADES · HERTZ — Profile Studio Controller
+   LES INDUSTRIES · HERTZ — Profile Studio Controller
    ========================================================== */
 (function () {
   const gate = document.getElementById('profGate');
@@ -57,7 +57,7 @@
     const ownerTools = kind === 'plugins' && isOwner;
     if (!list.length) {
       el.innerHTML = kind === 'plugins'
-        ? `<div style="grid-column:1/-1;text-align:center;padding:64px 20px;background:#15171b;border-radius:26px;color:#969ca6"><p style="font-size:20px;color:#fff;margin-bottom:8px">No .hzfx plugins published yet.</p>${isOwner ? `<p style="margin-bottom:22px">Drop your first drum kit, synth or effect to share it with Hertz producers.</p><a class="plus-btn" href="marketplace.html#drop"><span class="pl-i">+</span>Drop your first .hzfx</a>` : ''}</div>`
+        ? `<div style="grid-column:1/-1;text-align:center;padding:64px 20px;background:#15171b;border-radius:26px;color:#969ca6"><p style="font-size:20px;color:#fff;margin-bottom:8px">Community .hzfx uploads open upon release.</p>${isOwner ? `<p style="margin-bottom:22px">Plugin publishing is currently locked ahead of our official launch. Build locally with <b>hzpack</b> and join our Discord to be ready on Day 1.</p><a class="cta discord" href="https://discord.gg/qsxU8dGppy" target="_blank" rel="noopener">Join Creator Discord</a>` : ''}</div>`
         : `<div style="grid-column:1/-1;text-align:center;padding:64px 20px;background:#15171b;border-radius:26px;color:#969ca6"><p style="font-size:20px;color:#fff;margin-bottom:8px">Nothing saved yet.</p>${isOwner ? `<p style="margin-bottom:22px">Bookmark any instrument or effect in the Marketplace to keep it here.</p><a class="cta light" href="marketplace.html">Browse Marketplace</a>` : ''}</div>`;
       return;
     }

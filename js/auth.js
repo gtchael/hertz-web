@@ -1,5 +1,5 @@
 /* ==========================================================
-   SPADES · HERTZ — Firebase Auth + Editable Profile Store
+   LES INDUSTRIES · HERTZ — Firebase Auth + Editable Profile Store
    (Project: hertz-fb-ch · Beta Sandbox fallback when apiKey empty)
    ========================================================== */
 (function () {
@@ -58,7 +58,7 @@
   <div class="modal" id="authModal" aria-hidden="true">
     <div class="mbox">
       <button class="mclose" data-close-auth aria-label="Close">×</button>
-      <div class="eyebrow" style="margin-bottom:14px">Hertz Account · Beta</div>
+      <div class="eyebrow" style="margin-bottom:14px">LES Industries · Hertz Account</div>
       <h3 id="authTitle">Welcome back</h3>
       <p class="sub" id="authSub">Sign in to edit your profile, save plugins, and drop your .hzfx files on Hertz Hub.</p>
       <div id="authSignedIn" style="display:none">
@@ -67,7 +67,7 @@
           <div style="min-width:0"><b id="authUserName" style="color:#fff;font-size:17px;display:block">Creator</b><div id="authUserEmail" style="font-size:13px;color:#969ca6"></div></div>
         </div>
         <a class="mbtn" href="profile.html">Open my profile</a>
-        <a class="mbtn alt" href="marketplace.html#drop">+ Drop a .hzfx plugin</a>
+        <a class="mbtn alt" href="marketplace.html#drop" style="opacity:.72">Add .hzfx · Opens at Release</a>
         <button class="mbtn alt" id="authSignOutBtn" type="button">Sign out</button>
       </div>
       <div id="authForms">
@@ -360,7 +360,7 @@
         const cred = await f.authMod.signInWithPopup(f.auth, provider);
         await finishAuth({ uid: cred.user.uid, email: cred.user.email, displayName: cred.user.displayName || 'Creator', photoURL: cred.user.photoURL || '', emailVerified: !!cred.user.emailVerified });
       } else {
-        const u = { uid: 'beta_google_creator', email: 'creator@spades.beta', displayName: 'Beta Creator', emailVerified: true };
+        const u = { uid: 'beta_google_creator', email: 'creator@lesindustries.beta', displayName: 'Beta Creator', emailVerified: true };
         localStorage.setItem(KEY, JSON.stringify(u));
         await finishAuth(u);
       }

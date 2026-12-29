@@ -3,8 +3,8 @@
     "providers": {
       "emailPassword": true,
       "googleSignIn": {
-        "oAuthBrandDisplayName": "Spades Hertz",
-        "supportEmail": "spades.gm.ch@gmail.com",
+        "oAuthBrandDisplayName": "LES Industries — Hertz DAW",
+        "supportEmail": "lesindusties@gmail.com",
         "authorizedRedirectUris": [
           "https://hertz-fb-ch.firebaseapp.com/__/auth/handler",
           "http://localhost:5173"
@@ -19,7 +19,7 @@
       ".firebaserc",
       "server.js",
       "screenshots/**",
-      "downloads/Hertz-Beta.apk",
+      "downloads/*.apk",
       "**/.*"
     ]
   }

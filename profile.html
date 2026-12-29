@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creator Profile — Hertz · Spades</title>
-<meta name="description" content="Manage your Spades Hertz creator profile, published .hzfx plugins, saved favorites, and account settings.">
+<title>Creator Profile — Hertz · LES Industries</title>
+<meta name="description" content="Manage your LES Industries Hertz creator profile, published .hzfx plugins, saved favorites, and account settings.">
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600&family=Urbanist:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -53,7 +53,7 @@
         </div>
 
         <div class="prof-actions" id="profActions">
-          <a class="plus-btn" href="marketplace.html#drop"><span class="pl-i">+</span>Drop .hzfx</a>
+          <a class="plus-btn locked" href="marketplace.html#drop" title="Community uploads open upon official release"><span class="pl-i"><svg class="lock-icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>Add .hzfx · Opens at Release</a>
           <button class="cta ghost" type="button" id="jumpEditBtn">Edit profile</button>
         </div>
       </div>
@@ -157,7 +157,7 @@
               <p class="sub">Control privacy and export your Hertz Hub data.</p>
               <div class="trow"><div><b>Public creator profile</b><span>Allow others to view your bio and published .hzfx</span></div><button type="button" class="switch" data-pref="publicProfile"></button></div>
               <div class="trow"><div><b>Show email for collabs</b><span>Display your email on your public profile</span></div><button type="button" class="switch" data-pref="showEmail"></button></div>
-              <div class="trow"><div><b>Hertz Beta updates</b><span>Receive notes about new APK builds &amp; .hzfx tools</span></div><button type="button" class="switch" data-pref="betaAlerts"></button></div>
+              <div class="trow"><div><b>Hertz Beta updates</b><span>Receive notes about the upcoming Beta rollout &amp; .hzfx tools</span></div><button type="button" class="switch" data-pref="betaAlerts"></button></div>
               <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap">
                 <button class="mbtn alt" type="button" id="exportDataBtn" style="flex:1">Export profile JSON</button>
                 <button class="mbtn alt" type="button" id="secSignOutBtn" style="flex:1">Sign out</button>
